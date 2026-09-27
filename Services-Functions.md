@@ -4,7 +4,7 @@ Główny plik podsystemu usług — kopiuje szablony konfiguracji z repo
 (`$SERVICES_CONFIGURATION_DIR`) do katalogów danych usług
 (`$SERVICES_DATA/<usługa>_data`), które potem montuje `docker-compose.yaml`
 (`services/docker/docker-compose.yaml`). Sourcowany przez `services/main.sh`
-jako część [[Architecture|architektury]] repo (podsystem `services/`, patrz
+jako część [[architektury|Architecture]] repo (podsystem `services/`, patrz
 "Punkt wejścia").
 
 Zmienne katalogów (eksportowane w `services/main.sh`):
