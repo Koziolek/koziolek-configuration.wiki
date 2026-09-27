@@ -65,3 +65,24 @@ hooki, konfiguracje usług. Ładowana z `~/.bashrc` przez `main.sh` tego repo.
 - [[Git-Hook-Add-Branch-To-Commit-Msg]] — dopisanie nazwy gałęzi do wiadomości commita.
 - [[Git-Config-Template]] — model stub + generated dla `~/.gitconfig`.
 - [[Git-Migrate-Gitconfig]] — migracja ze starego modelu.
+
+## Dokumentacja techniczna — `tmux/`
+
+- [[Tmux-Main]] — symlink `~/.tmux.conf`.
+- [[Tmux-Session-Init]] — layout startowy sesji `main`.
+- [[Tmux-Conf]] — ustawienia tmux.
+
+## Dokumentacja techniczna — `packages/` + bootstrap
+
+- [[Pkg-Apt-Packages]] / [[Pkg-Brew-Packages]] / [[Pkg-Yum-Packages]] — wspólne listy pakietów.
+- [[Pkg-Prepare-Workspace]] — klon repo do `~/workspace/<projekt>`.
+- [[Pkg-Verify-And-Run-Script]] — weryfikacja sumą kontrolną przed uruchomieniem instalatora.
+- [[Pkg-Gpg-Fix]] — nieinteraktywna naprawa kluczy GPG apt.
+- [[Pkg-Initial-Ubuntu]] / [[Pkg-Initial-Mac]] / [[Pkg-Initial-Redhat]] / [[Pkg-Initial-Vanilla]] — instalacja początkowa per system.
+- [[Pkg-Update-Ubuntu]] / [[Pkg-Update-Mac]] / [[Pkg-Update-Redhat]] / [[Pkg-Update-Vanilla]] — aktualizacja per system.
+- [[Install-Sh]] — bootstrap dla świeżej maszyny (`curl | bash`).
+- [[Initial-Packages-Sh]] / [[Update-Packages-Sh]] — dispatchery dla repo już sklonowanego.
+
+## Dokumentacja techniczna — `test/`
+
+- [[Test-Guide]] — jak uruchamiać testy, konwencje mockowania, CI.

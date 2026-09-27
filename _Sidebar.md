@@ -51,3 +51,27 @@
     - [[Git-Hook-Add-Branch-To-Commit-Msg]]
   - [[Git-Config-Template]]
   - [[Git-Migrate-Gitconfig]]
+- **tmux/**
+  - [[Tmux-Main]]
+  - [[Tmux-Session-Init]]
+  - [[Tmux-Conf]]
+- **packages/**
+  - [[Pkg-Apt-Packages]]
+  - [[Pkg-Brew-Packages]]
+  - [[Pkg-Yum-Packages]]
+  - [[Pkg-Prepare-Workspace]]
+  - [[Pkg-Verify-And-Run-Script]]
+  - [[Pkg-Gpg-Fix]]
+  - [[Pkg-Initial-Ubuntu]]
+  - [[Pkg-Initial-Mac]]
+  - [[Pkg-Initial-Redhat]]
+  - [[Pkg-Initial-Vanilla]]
+  - [[Pkg-Update-Ubuntu]]
+  - [[Pkg-Update-Mac]]
+  - [[Pkg-Update-Redhat]]
+  - [[Pkg-Update-Vanilla]]
+- **root**
+  - [[Install-Sh]]
+  - [[Initial-Packages-Sh]]
+  - [[Update-Packages-Sh]]
+- [[Test-Guide]] (`test/`)
