@@ -3,7 +3,18 @@
 **Dokumentacja techniczna**
 
 - [[Architektura|Architecture]]
-- [[Konteksty|Contexts]]
+- [[Konteksty|Contexts]] (`bash/contexts/`)
+- **bash/** (core)
+  - [[Bash-Functions]]
+  - [[Bash-Exports]]
+  - [[Bash-Aliases]]
+  - [[Bash-Colors]]
+  - [[Bash-Completion]]
+  - [[Bash-History]]
+  - [[Bash-Misc]]
+  - [[Bash-Chat]]
+  - [[Bash-Start-Window]]
+  - [[Bash-Customs]]
 - **services/**
   - [[Services-Functions]]
   - [[Nginx-Ssl-Setup]]

@@ -10,6 +10,20 @@ hooki, konfiguracje usług. Ładowana z `~/.bashrc` przez `main.sh` tego repo.
 - [[Contexts]] — system wykrywania kontekstu systemu (Ubuntu/Debian/macOS/
   Vanilla OS/WSL/RedHat) i warstwy nadpisań per-system.
 
+## Dokumentacja techniczna — `bash/` (core)
+
+- [[Bash-Functions]] — `bash_functions.sh`: `source_directory`/`source_if_exists`,
+  `parse_git_branch`, `check_workspace`, `update_asdf`, `reload_config`.
+- [[Bash-Exports]] — zmienne środowiskowe, `PATH`, `DOCKER_CLI`/`DOCKER_COMPOSE`, SDKMAN.
+- [[Bash-Aliases]] — aliasy wspólne (per-system w [[Contexts]]).
+- [[Bash-Colors]] — zmienne `$C_*`, `supports_colors`.
+- [[Bash-Completion]] — dopełnianie bash/git/asdf/Maven/`mvnd`, lazy-loading.
+- [[Bash-History]] — konfiguracja historii powłoki.
+- [[Bash-Misc]] — `checkwinsize`, lazy-load `thefuck`.
+- [[Bash-Chat]] — `dżepetto`, klient CLI ChatGPT.
+- [[Bash-Start-Window]] — `run_tmux`/`resize_to_full`/`print_logo` przy starcie okna.
+- [[Bash-Customs]] — `install_lib` per-maszyna (shunit2, BashMan, fix-comp...).
+
 ## Dokumentacja techniczna — `services/`
 
 - [[Services-Functions]] — `services_functions.sh`: orkiestracja
