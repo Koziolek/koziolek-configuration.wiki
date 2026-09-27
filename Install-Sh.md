@@ -28,7 +28,7 @@ Leci przez potok (`curl | bash`) — **nie może** zależeć od
 `${BASH_SOURCE[0]}` jako ścieżki do pliku (nie istnieje w tym trybie).
 `resolve_vanilla`/`select_script` to **celowo zduplikowane** kopie
 `resolve_vanilla_subsystem`/`context_package_suffix` z
-`bash/contexts/detect.sh` (patrz [[Konteksty|Contexts]]) — nie fetchowane
+`bash/contexts/detect.sh` (patrz [[Konteksty]]) — nie fetchowane
 stamtąd, bo `detect_ctx()` z `$CONFIG_CONTEXT_FORCE` ustawionym (testy)
 musi działać **bez żadnego zapytania sieciowego**, a dalszy fetch samej
 logiki mapowania byłby na tej ścieżce zbędnym narzutem.
@@ -43,5 +43,5 @@ dla testów, zamiast prawdziwych `/run/.containerenv`/`/run/host/etc/os-release`
 - [[Initial-Packages-Sh]] — ten sam dispatch, ale dla repo już sklonowanego
   (bez sieci, bez duplikacji logiki).
 - [[Pkg-Prepare-Workspace]] — klon repo (krok 5).
-- [[Konteksty|Contexts]] — `resolve_vanilla_subsystem`/`context_package_suffix`,
+- [[Konteksty]] — `resolve_vanilla_subsystem`/`context_package_suffix`,
   źródło prawdy dla zduplikowanej tu logiki.

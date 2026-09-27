@@ -8,7 +8,7 @@ Dispatcher dla repo **już sklonowanego** — ten sam wybór skryptu co
 ```
 
 Sourcuje lokalny `bash/contexts/detect.sh` bezpośrednio (patrz
-[[Konteksty|Contexts]]) i woła wprost `context_package_suffix()` +
+[[Konteksty]]) i woła wprost `context_package_suffix()` +
 `resolve_vanilla_subsystem()` — **jedyne źródło prawdy** tego mapowania.
 W przeciwieństwie do [[Install-Sh]] **nie ma powodu do duplikacji** logiki:
 lokalne sourcowanie już sklonowanego repo nic nie kosztuje (nie wymaga
@@ -30,4 +30,4 @@ Zmienna `PACKAGES_DISPATCH_DRY_RUN` — analog `INSTALL_DISPATCH_DRY_RUN` z
 
 - [[Install-Sh]] — analogiczny dispatcher dla świeżej maszyny (bez klonu, przez sieć).
 - [[Update-Packages-Sh]] — ten sam wzorzec, dla aktualizacji zamiast instalacji.
-- [[Konteksty|Contexts]] — `context_package_suffix`/`resolve_vanilla_subsystem`.
+- [[Konteksty]] — `context_package_suffix`/`resolve_vanilla_subsystem`.

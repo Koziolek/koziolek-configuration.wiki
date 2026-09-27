@@ -3,7 +3,7 @@
 Aliasy **wspólne** dla wszystkich systemów. Aliasy swoiste dla konkretnego
 systemu (`in-window`, `alert`, `ls --color`/`-G`, `time`, `cozy`, `iotop`,
 `fd`, `fix-net`) mieszkają w `bash/contexts/{linux,debian,vanilla,darwin,wsl}.sh`
-(patrz [[Konteksty|Contexts]]) — ładowane **po** tym pliku, więc nadpisują
+(patrz [[Konteksty]]) — ładowane **po** tym pliku, więc nadpisują
 wspólne definicje, gdzie trzeba.
 
 ## Zawartość
@@ -23,6 +23,6 @@ wspólne definicje, gdzie trzeba.
 
 ## Zobacz też
 
-- [[Konteksty|Contexts]] — aliasy per-system, ładowane po tym pliku.
+- [[Konteksty]] — aliasy per-system, ładowane po tym pliku.
 - [[Bash-Functions]] — `reload_config` (`rc`).
 - [[Git-Functions]] — `git_exterminatus` (`order66`/`omega-protocol`).

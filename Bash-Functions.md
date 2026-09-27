@@ -1,7 +1,7 @@
 # `bash/bash_functions.sh`
 
 Pierwszy plik ładowany przez `bash/main.sh` (patrz
-[[Architektura|Architecture]]) — definiuje rdzeń mechanizmu ładowania reszty
+[[Architektura]]) — definiuje rdzeń mechanizmu ładowania reszty
 konfiguracji (`source_directory`, `source_if_exists`) oraz kilka
 samodzielnych funkcji narzędziowych. Na końcu **sam sourcuje**
 `functions.d/` (`source_directory "$BASH_CONFIGURATION_DIR/functions.d/"`)
@@ -76,7 +76,7 @@ przeglądania kodu.
 
 ## Zobacz też
 
-- [[Architektura|Architecture]] — gdzie `bash_functions.sh` mieści się w
+- [[Architektura]] — gdzie `bash_functions.sh` mieści się w
   kolejności ładowania `bash/main.sh`.
 - [[Git-Functions]] — `git_current_branch` (właściwa funkcja do logiki,
   nie `parse_git_branch`).

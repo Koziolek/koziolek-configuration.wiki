@@ -16,7 +16,7 @@ Zmienne środowiskowe i `PATH` wspólne dla całej konfiguracji. Ładowany po
   ustawienie: `docker` → `podman` → fallback `docker` (dla `DOCKER_CLI`);
   `docker compose` → `podman-compose` → `docker-compose` → pusty (dla
   `DOCKER_COMPOSE`). Bez `log_error` przy braku — kontekst `vanilla.sh`
-  (patrz [[Konteksty|Contexts]]) nadpisuje to na `podman`/`podman-compose`
+  (patrz [[Konteksty]]) nadpisuje to na `podman`/`podman-compose`
   jawnie. Funkcje w `functions.d/` używają `${DOCKER_CLI:-docker}`, nie
   gołego `docker`, żeby ten probe miał sens.
 - **`GPG_TTY`** — `$(tty)`, tylko gdy `[ -t 0 ]` (terminal interaktywny,
@@ -38,6 +38,6 @@ Zmienne środowiskowe i `PATH` wspólne dla całej konfiguracji. Ładowany po
 
 ## Zobacz też
 
-- [[Architektura|Architecture]] — pełna kolejność ładowania `bash/main.sh`.
-- [[Konteksty|Contexts]] — jak `vanilla.sh`/`darwin.sh` nadpisują
+- [[Architektura]] — pełna kolejność ładowania `bash/main.sh`.
+- [[Konteksty]] — jak `vanilla.sh`/`darwin.sh` nadpisują
   `DOCKER_CLI`/`DOCKER_COMPOSE` ustawione tutaj.

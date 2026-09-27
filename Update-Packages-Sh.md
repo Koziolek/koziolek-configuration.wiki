@@ -8,7 +8,7 @@ Dispatcher analogiczny do [[Initial-Packages-Sh]], tylko dla
 ```
 
 Identyczny mechanizm: lokalny `bash/contexts/detect.sh`
-([[Konteksty|Contexts]]), `resolve_vanilla_subsystem` (guard immutable
+([[Konteksty]]), `resolve_vanilla_subsystem` (guard immutable
 host Vanilla), `context_package_suffix` (mapowanie kontekst → sufiks
 skryptu), `exec bash target`, zmienna `PACKAGES_DISPATCH_DRY_RUN`.
 
@@ -16,4 +16,4 @@ skryptu), `exec bash target`, zmienna `PACKAGES_DISPATCH_DRY_RUN`.
 
 - [[Initial-Packages-Sh]] — bliźniaczy dispatcher, instalacja zamiast aktualizacji.
 - [[Install-Sh]] — wariant dla świeżej maszyny bez klonu.
-- [[Konteksty|Contexts]] — źródło prawdy mapowania kontekst → sufiks.
+- [[Konteksty]] — źródło prawdy mapowania kontekst → sufiks.

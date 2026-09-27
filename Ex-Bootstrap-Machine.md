@@ -32,7 +32,7 @@ komunikatem, zamiast próbować i wywalić się w środku instalacji pakietów.
 ## Co się dzieje pod spodem
 
 1. [[Install-Sh]] wykrywa system (`bash/contexts/detect.sh`,
-   [[Konteksty|Contexts]]), rozróżnia host/subsystem dla Vanilli.
+   [[Konteksty]]), rozróżnia host/subsystem dla Vanilli.
 2. Klonuje repo do `~/workspace/koziolek-configuration` + symlink
    `~/.koziolek-configuration` ([[Pkg-Prepare-Workspace]]).
 3. Uruchamia właściwy `packages/initial_packages_<system>.sh` — instaluje
@@ -73,4 +73,4 @@ bootstrapu.
 - [[Install-Sh]] — pełny opis dispatchera.
 - [[Pkg-Initial-Ubuntu]] / [[Pkg-Initial-Mac]] / [[Pkg-Initial-Redhat]] /
   [[Pkg-Initial-Vanilla]] — co dokładnie instaluje każdy wariant.
-- [[Konteksty|Contexts]] — wykrywanie systemu.
+- [[Konteksty]] — wykrywanie systemu.

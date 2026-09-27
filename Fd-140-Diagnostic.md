@@ -9,7 +9,7 @@ pełniejszą diagnostyką systemu. Dwa niezależne tematy w jednym pliku.
 Wersja Linux, oparta o `dmidecode` (wymaga roota) i `lspci`/`/proc`.
 macOS cieniuje `_hwinfo_check_deps`/`hwinfo_cpu`/`hwinfo_motherboard`/
 `hwinfo_ram`/`hwinfo_gpu` wersją opartą o `system_profiler`/`sysctl`
-(patrz [[Konteksty|Contexts]]) — orkiestrator `hwinfo()` zostaje wspólny,
+(patrz [[Konteksty]]) — orkiestrator `hwinfo()` zostaje wspólny,
 ten sam wzorzec co `resize_to_full` + `detect_display_env`
 ([[Fd-130-Screen]]).
 
@@ -60,7 +60,7 @@ repo, bez zależności od `fix-comp`. `run_diagnostic`/`fix-comp` to
 
 ## Zobacz też
 
-- [[Konteksty|Contexts]] — cieniowanie `hwinfo_*` na macOS.
+- [[Konteksty]] — cieniowanie `hwinfo_*` na macOS.
 - [[Fd-130-Screen]] — `detect_display_env`, ten sam wzorzec orkiestrator +
   cień per-system.
 - [[Bash-Customs]] — klonowanie `fix-comp` przez `install_lib -p`.

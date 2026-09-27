@@ -12,7 +12,7 @@ Postgres...). Ładowane z `~/.bashrc` przez wskazanie na `main.sh` tego repo.
    `GIT_CONFIGURATION_DIR`, `SERVICES_CONFIGURATION_DIR`, `TMUX_CONFIGURATION_DIR`,
    `CONTEXTS_DIR`.
 2. Sourcuje `bash/contexts/detect.sh` i eksportuje `CONFIG_CONTEXT` (patrz
-   [[Contexts]]) — musi się to stać *przed* załadowaniem reszty, bo podsystemy
+   [[Konteksty]]) — musi się to stać *przed* załadowaniem reszty, bo podsystemy
    git/services/tmux też patrzą na `$CONFIG_CONTEXT`.
 3. Wczytuje cztery podsystemy:
 
@@ -37,7 +37,7 @@ eliminuje duplikację wykrywania systemu w każdym z nich osobno.
    kolejność ładowania — patrz niżej "Konwencja numeracji").
 2. Nazwane pliki: `bash_history`, `bash_misc`, `bash_colors`, `bash_aliases`,
    `bash_exports`, `bash_completion`, `bash_start_window`, `bash_chat`.
-3. **`load_contexts`** — nadpisania per-system (patrz [[Contexts]]).
+3. **`load_contexts`** — nadpisania per-system (patrz [[Konteksty]]).
 4. `bash_customs` — nadpisania per-maszyna (lokalne, niewersjonowane).
 
 **Dlaczego ta kolejność:** contexts i customs ładują się na końcu celowo — mają
@@ -203,4 +203,4 @@ domyślnie, muszą je kontrolować jawnie (mocki, wymuszony `PATH`).
 
 ## Zobacz też
 
-- [[Contexts]] — szczegóły systemu wykrywania kontekstu i warstw nadpisań.
+- [[Konteksty]] — szczegóły systemu wykrywania kontekstu i warstw nadpisań.

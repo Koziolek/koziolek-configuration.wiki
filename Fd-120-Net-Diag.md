@@ -3,7 +3,7 @@
 `netconf_diag` — diagnostyka **zrywanych połączeń sieciowych** w czasie
 (np. podczas telekonferencji), nie jednorazowy zrzut stanu. Wersja Linux
 (`ip`/`iw`/`nmcli`/`journalctl`); macOS odmawia w `contexts/darwin.sh`
-(patrz [[Konteksty|Contexts]]).
+(patrz [[Konteksty]]).
 
 ## Użycie
 
@@ -43,6 +43,6 @@ Najważniejsze pliki: `monitor.log` (ciągły log pingów), `events.log`
 
 ## Zobacz też
 
-- [[Konteksty|Contexts]] — cieniowanie na macOS (`ip`/`iw`/`nmcli`/
+- [[Konteksty]] — cieniowanie na macOS (`ip`/`iw`/`nmcli`/
   `journalctl` niedostępne).
 - [[Fd-020-Process]] — `make_me_sudo`/`unmake_me_sudo`.

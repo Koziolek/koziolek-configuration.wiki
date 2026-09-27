@@ -12,7 +12,7 @@ bibliotek Mesa/GTK ani `gnome-boxes`/`qemu`).
 | `system_tools` | `git vim unzip zip tree tmux htop neofetch hub libpq kubernetes-cli pam-u2f libfido2 gnupg pinentry-mac openssh opensc` |
 | `shell_tools` | `bash thefuck fd gnu-time gnu-sed coreutils` — **GNU-owe** odpowiedniki narzędzi BSD wbudowanych w macOS |
 | `image_tools` | `libheif imagemagick` |
-| `diag_tools` | `smartmontools gdb` (znacznie krótsza niż apt — większość `diag_tools` z Linuksa, np. `dmidecode`/`lspci`, nie ma sensu na macOS, patrz `hwinfo_*` w [[Fd-140-Diagnostic]] i [[Konteksty|Contexts]]) |
+| `diag_tools` | `smartmontools gdb` (znacznie krótsza niż apt — większość `diag_tools` z Linuksa, np. `dmidecode`/`lspci`, nie ma sensu na macOS, patrz `hwinfo_*` w [[Fd-140-Diagnostic]] i [[Konteksty]]) |
 
 `shell_tools` istnieje, bo macOS ma **BSD**-owe `time`/`sed`, niekompatybilne
 z GNU-owymi opcjami używanymi w skryptach tego repo — stąd `gnu-time`/

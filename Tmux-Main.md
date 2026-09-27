@@ -1,7 +1,7 @@
 # `tmux/main.sh`
 
 Podsystem tmux — najprostszy z czterech podsystemów ładowanych przez
-`main.sh` ([[Architektura|Architecture]]). Jedno zadanie: podpina symlink
+`main.sh` ([[Architektura]]). Jedno zadanie: podpina symlink
 `~/.tmux.conf` → `tmux/tmux.conf` z repo.
 
 ```bash

@@ -2,7 +2,7 @@
 
 Szablon **globalnej** konfiguracji git (`~/.gitconfig`). Renderowany do
 `$HOME/.gitconfig.generated` przez `git/main.sh` — sourcowane przy starcie
-powłoki, opisane w [[Architektura|Architecture]].
+powłoki, opisane w [[Architektura]].
 
 ## Model: stub + generated
 
@@ -60,7 +60,7 @@ tym szablonie.
 `excludesfile` wskazuje na `git/ignores` w repo (globalny `.gitignore` dla
 wszystkich projektów), `diff.external = difft` — difftastic zamiast
 domyślnego `diff` (instalowany przez `cargo install --locked difftastic`,
-patrz [[Architektura|Architecture]]).
+patrz [[Architektura]]).
 
 ## Migracja ze starego modelu
 
@@ -72,4 +72,4 @@ przy następnym starcie powłoki. Migracja: [[Git-Migrate-Gitconfig]].
 
 - [[Git-Migrate-Gitconfig]] — jednorazowa migracja ze starego modelu.
 - [[Git-Aliases]] — plik dołączany przez `[include]` na górze tego szablonu.
-- [[Architektura|Architecture]] — gdzie w kolejności ładowania mieści się `git/main.sh`.
+- [[Architektura]] — gdzie w kolejności ładowania mieści się `git/main.sh`.

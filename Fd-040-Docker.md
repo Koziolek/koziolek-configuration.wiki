@@ -2,7 +2,7 @@
 
 Helpery do sprawdzania i uruchamiania usług Docker Compose. Silnik
 kontenerów bierze z `${DOCKER_CLI:-docker}` (patrz [[Bash-Exports]],
-nadpisywane przez [[Konteksty|Contexts]] na `podman` dla Vanilla OS), nie z
+nadpisywane przez [[Konteksty]] na `podman` dla Vanilla OS), nie z
 gołego `docker`.
 
 ## Funkcje
@@ -41,5 +41,5 @@ komunikatem sukces/porażka.
 ## Zobacz też
 
 - [[Bash-Exports]] — `DOCKER_CLI`/`DOCKER_COMPOSE`, skąd te funkcje je biorą.
-- [[Konteksty|Contexts]] — `vanilla.sh` nadpisuje `DOCKER_CLI` na `podman`.
+- [[Konteksty]] — `vanilla.sh` nadpisuje `DOCKER_CLI` na `podman`.
 - [[Services-Functions]] — `docker-compose.yaml`, który te funkcje odpytują.

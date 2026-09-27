@@ -9,7 +9,7 @@ opierają się `resize_to_full` ([[Fd-000-Startup]]) i `fake_poweroff`
 Zwraca (przez `echo`) jedno słowo: `gnome`, `sway`, `wlroots`, `x11`,
 `wayland` — albo pustą linię i status `1`, gdy nierozpoznane. Na macOS
 `contexts/darwin.sh` cieniuje ją, żeby zawsze zwracała `"darwin"` (patrz
-[[Konteksty|Contexts]]).
+[[Konteksty]]).
 
 **Kluczowa decyzja projektowa**: sprawdza `$WAYLAND_DISPLAY`/
 `$XDG_SESSION_TYPE` **przed** `$DISPLAY` — bo pod Wayland Xwayland i tak
@@ -45,4 +45,4 @@ wybudzeniu (ręcznym albo automatycznym).
 ## Zobacz też
 
 - [[Fd-000-Startup]] — `resize_to_full`, drugi konsument `detect_display_env`.
-- [[Konteksty|Contexts]] — cieniowanie `detect_display_env` na macOS.
+- [[Konteksty]] — cieniowanie `detect_display_env` na macOS.

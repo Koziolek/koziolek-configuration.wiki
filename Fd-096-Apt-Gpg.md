@@ -4,7 +4,7 @@ Jedna funkcja: `refresh_apt_gpg_keys` — naprawia błędy `NO_PUBKEY` i
 wygasłe klucze GPG repozytoriów `apt`, bez ryzyka zaufania kluczowi dla
 **wszystkich** repozytoriów naraz. Wersja apt (Debian/Ubuntu/Vanilla);
 macOS odmawia w `contexts/darwin.sh` (`apt` nie istnieje) — patrz
-[[Konteksty|Contexts]].
+[[Konteksty]].
 
 ## `refresh_apt_gpg_keys`
 
@@ -43,4 +43,4 @@ systemie po prostu zgłosi "Brak problemów z kluczami GPG".
 ## Zobacz też
 
 - [[Fd-015-Prompt]] — `are_you_sure`, potwierdzenie importu klucza.
-- [[Konteksty|Contexts]] — cieniowanie na macOS (`apt` niedostępne).
+- [[Konteksty]] — cieniowanie na macOS (`apt` niedostępne).

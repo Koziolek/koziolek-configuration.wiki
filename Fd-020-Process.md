@@ -37,7 +37,7 @@ kasuje zmergowane gałęzie git, nie procesy systemowe.
 
 Wersja Linux (`ss -tulpn`), parsowana przez `awk` do par `PID:PORT`, jeden
 wpis na linię. macOS cieniuje tę funkcję w `bash/contexts/darwin.sh`
-(`lsof` zamiast `ss` — patrz [[Konteksty|Contexts]]). Wymaga, żeby
+(`lsof` zamiast `ss` — patrz [[Konteksty]]). Wymaga, żeby
 wołający wcześniej ustawił `$SUDO` (sama nie woła `make_me_sudo`).
 
 ### `who_use_port [--sudo] PORT`
@@ -61,7 +61,7 @@ niezerowym swapem, sortuje malejąco, pokazuje top 10 (`head`).
 
 ## Zobacz też
 
-- [[Konteksty|Contexts]] — `_listening_socket_pairs`/`reswap`/`who_use_swap`
+- [[Konteksty]] — `_listening_socket_pairs`/`reswap`/`who_use_swap`
   cieniowane na macOS.
 - [[Bash-Aliases]] — `order66`/`omega-protocol` (`exterminatus`).
 - [[Git-Functions]] — `git_exterminatus` (inna funkcja, podobna nazwa).

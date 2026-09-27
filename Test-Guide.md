@@ -83,5 +83,5 @@ Dockera i sieci.
 
 ## Zobacz też
 
-- [[Architektura|Architecture]] — ogólny opis `test/run.sh` w kontekście
+- [[Architektura]] — ogólny opis `test/run.sh` w kontekście
   całego repo.

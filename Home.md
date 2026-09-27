@@ -5,9 +5,9 @@ hooki, konfiguracje usług. Ładowana z `~/.bashrc` przez `main.sh` tego repo.
 
 ## Strony
 
-- [[Architecture]] — ogólna architektura: punkt wejścia, podsystemy
+- [[Architektura]] — ogólna architektura: punkt wejścia, podsystemy
   bash/git/services/tmux, `get_and_build`, bootstrap pakietów, testy.
-- [[Contexts]] — system wykrywania kontekstu systemu (Ubuntu/Debian/macOS/
+- [[Konteksty]] — system wykrywania kontekstu systemu (Ubuntu/Debian/macOS/
   Vanilla OS/WSL/RedHat) i warstwy nadpisań per-system.
 
 ## Dokumentacja techniczna — `bash/` (core)
@@ -15,7 +15,7 @@ hooki, konfiguracje usług. Ładowana z `~/.bashrc` przez `main.sh` tego repo.
 - [[Bash-Functions]] — `bash_functions.sh`: `source_directory`/`source_if_exists`,
   `parse_git_branch`, `check_workspace`, `update_asdf`, `reload_config`.
 - [[Bash-Exports]] — zmienne środowiskowe, `PATH`, `DOCKER_CLI`/`DOCKER_COMPOSE`, SDKMAN.
-- [[Bash-Aliases]] — aliasy wspólne (per-system w [[Contexts]]).
+- [[Bash-Aliases]] — aliasy wspólne (per-system w [[Konteksty]]).
 - [[Bash-Colors]] — zmienne `$C_*`, `supports_colors`.
 - [[Bash-Completion]] — dopełnianie bash/git/asdf/Maven/`mvnd`, lazy-loading.
 - [[Bash-History]] — konfiguracja historii powłoki.

@@ -34,5 +34,5 @@ nowej powłoce.
 
 ## Zobacz też
 
-- [[Architektura|Architecture]] — pełna kolejność ładowania `bash/main.sh`,
+- [[Architektura]] — pełna kolejność ładowania `bash/main.sh`,
   gdzie ten plik jest ostatnim krokiem przed `load_contexts`.

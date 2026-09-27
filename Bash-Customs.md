@@ -2,7 +2,7 @@
 
 Ostatni plik ładowany przez `bash/main.sh`, **po** `load_contexts` — miejsce
 na nadpisania **per-maszyna** (nie per-system, jak `bash/contexts/`, patrz
-[[Konteksty|Contexts]]). W repo zawiera domyślną zawartość autora; na innej
+[[Konteksty]]). W repo zawiera domyślną zawartość autora; na innej
 maszynie ten plik można swobodnie dostosować lokalnie.
 
 ## Zawartość
@@ -36,5 +36,5 @@ katalog) — konsumowany przez [[Bash-Completion]].
 
 ## Zobacz też
 
-- [[Konteksty|Contexts]] — nadpisania per-system, ładowane **przed** tym plikiem.
+- [[Konteksty]] — nadpisania per-system, ładowane **przed** tym plikiem.
 - [[Bash-Completion]] — konsument symlinku `~/.maven-bash-completion`.

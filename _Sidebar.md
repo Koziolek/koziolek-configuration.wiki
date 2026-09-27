@@ -2,8 +2,8 @@
 
 **Dokumentacja techniczna**
 
-- [[Architektura|Architecture]]
-- [[Konteksty|Contexts]] (`bash/contexts/`)
+- [[Architektura]]
+- [[Konteksty]] (`bash/contexts/`)
 - **bash/** (core)
   - [[Bash-Functions]]
   - [[Bash-Exports]]

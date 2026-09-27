@@ -5,7 +5,7 @@ Funkcje wywoływane wyłącznie przez alias `git fun <nazwa>` (patrz
 komentarza wprost to zaznaczającego: *"Functions for git alias usage only.
 Should not be exported or exposed to normal shell."* — stąd brak
 `export -f` na dole (inaczej niż w `bash/functions.d/`, patrz
-[[Architektura|Architecture]]).
+[[Architektura]]).
 
 ## Mechanizm `git fun`
 

@@ -20,9 +20,9 @@ własny plik.
 
 Komentarz w pliku wskazuje, że `lesspipe` (dla `less` na plikach
 nie-tekstowych) **przeniesiono** stąd do `bash/contexts/linux.sh` — patrz
-[[Konteksty|Contexts]] (nie każdy system go potrzebuje/obsługuje tak samo).
+[[Konteksty]] (nie każdy system go potrzebuje/obsługuje tak samo).
 
 ## Zobacz też
 
-- [[Konteksty|Contexts]] — `lesspipe`, dokąd faktycznie trafiło.
+- [[Konteksty]] — `lesspipe`, dokąd faktycznie trafiło.
 - [[Bash-Completion]] — ten sam wzorzec lazy-loadingu funkcji.

@@ -22,7 +22,7 @@ echo 1 > /proc/sys/kernel/kptr_restrict
 Przez `make_me_sudo`/`unmake_me_sudo` (patrz [[Fd-020-Process]]) — zapis do
 `/proc/sys/kernel/*` wymaga roota. Wersja Linux; macOS odmawia w
 `contexts/darwin.sh` (`/proc/sys/kernel` nie istnieje) — patrz
-[[Konteksty|Contexts]].
+[[Konteksty]].
 
 ### `java_clear [KATALOG]`
 
@@ -43,6 +43,6 @@ rekurencyjnie pod danym katalogiem, bez budowania.
 ## Zobacz też
 
 - [[Fd-020-Process]] — `make_me_sudo`/`unmake_me_sudo`.
-- [[Konteksty|Contexts]] — cieniowanie `turn_async_profiler_*` na macOS.
+- [[Konteksty]] — cieniowanie `turn_async_profiler_*` na macOS.
 - [[Fd-100-Get-And-Build]] — `get_and_build`, inny cel (build pojedynczego
   projektu po pull, nie masowe czyszczenie).

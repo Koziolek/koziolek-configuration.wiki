@@ -88,7 +88,7 @@ Zwraca kod 1 dla kontekstu nieobsługiwanego. To jest **jedyne źródło prawdy*
 tego mapowania — konsumują je root-owe `initial_packages.sh`/
 `update_packages.sh`. (`install.sh`, dispatcher dla świeżej maszyny bez
 klonu repo, trzyma własną zduplikowaną kopię tego mapowania celowo — patrz
-sekcja "Bootstrap pakietów" na stronie [[Architecture]] — bo musi działać
+sekcja "Bootstrap pakietów" na stronie [[Architektura]] — bo musi działać
 offline, a fetch samego `context_package_suffix` z sieci byłby zbędnym
 narzutem na ścieżce testowanej bez sieci.)
 
@@ -103,7 +103,7 @@ Każdy `contexts/<nazwa>.sh` trzyma **tylko** nadpisania swojej warstwy
 (aliasy, `export`, redefinicje funkcji) — rzeczy wspólne dla całej rodziny
 zostają wyżej w łańcuchu, w `bash_*.sh`/`functions.d/` (patrz zasada
 "pośrednictwo zmiennej > redefinicja > przesunięcie wyżej" opisana na stronie
-[[Architecture]]).
+[[Architektura]]).
 
 ### `linux.sh` — baza dla wszystkich Linuksów
 
@@ -177,4 +177,4 @@ Dwie kategorie zmian:
 
 ## Zobacz też
 
-- [[Architecture]] — ogólna architektura repozytorium i pozostałych podsystemów.
+- [[Architektura]] — ogólna architektura repozytorium i pozostałych podsystemów.

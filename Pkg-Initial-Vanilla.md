@@ -49,11 +49,11 @@ bo kontener `apx` jest debianowy.
 `install_podman_compose` na końcu wypisuje wskazówkę o
 `systemctl --user enable --now podman.socket` + `DOCKER_HOST` (dla
 narzędzi po API Dockera, np. `ctop`) — kontekst `vanilla`
-([[Konteksty|Contexts]]) ustawia to automatycznie w powłoce.
+([[Konteksty]]) ustawia to automatycznie w powłoce.
 
 ## Zobacz też
 
 - [[Pkg-Initial-Ubuntu]] — wersja referencyjna, mirror z różnicami wyżej.
 - [[Git-Migrate-Gitconfig]] — wołane przez `migrate_gitconfig` po klonie.
-- [[Konteksty|Contexts]] — `vanilla.sh`, `DOCKER_HOST`/`DOCKER_CLI=podman`.
+- [[Konteksty]] — `vanilla.sh`, `DOCKER_HOST`/`DOCKER_CLI=podman`.
 - [[Pkg-Update-Vanilla]] — odpowiednik do aktualizacji.

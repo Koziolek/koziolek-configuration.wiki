@@ -41,7 +41,7 @@ Pogoda z `wttr.in/<city>?format=%C+%t+%h+%w`, sformatowana w ramkę ASCII.
 ### `start_x`
 
 `systemctl start lightdm` przez `make_me_sudo`. Wersja Linux; macOS
-odmawia w `contexts/darwin.sh` (patrz [[Konteksty|Contexts]]).
+odmawia w `contexts/darwin.sh` (patrz [[Konteksty]]).
 
 ### `generate_month_dirs`
 
@@ -58,4 +58,4 @@ globalne) do pliku tekstowego — wymaga działania **wewnątrz** sesji tmux
 ## Zobacz też
 
 - [[Bash-Customs]] — główny konsument `install_lib`.
-- [[Konteksty|Contexts]] — `start_x` cieniowane na macOS.
+- [[Konteksty]] — `start_x` cieniowane na macOS.

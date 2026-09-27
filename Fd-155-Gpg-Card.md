@@ -57,7 +57,7 @@ maszynie.
 `_gpg_pinentry_setup` (prywatna) — na Linuksie no-op (gpg-agent sam
 wybiera curses/gnome3 przez `$GPG_TTY`, ustawiane w [[Bash-Exports]]).
 `contexts/darwin.sh` cieniuje ją na `pinentry-mac` (patrz
-[[Konteksty|Contexts]]) — dopisuje `pinentry-program` do
+[[Konteksty]]) — dopisuje `pinentry-program` do
 `~/.gnupg/gpg-agent.conf` idempotentnie i restartuje `gpg-agent`.
 
 ### `_gpg_card_require` — wzorzec stderr
