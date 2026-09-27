@@ -75,3 +75,16 @@
   - [[Initial-Packages-Sh]]
   - [[Update-Packages-Sh]]
 - [[Test-Guide]] (`test/`)
+
+**Przykłady**
+
+- [[Ex-Git-Hooks-Setup]]
+- [[Ex-Fido2-Sudo]]
+- [[Ex-Fido2-Fingerprint]]
+- [[Ex-Gpg-Card-Signing]]
+- [[Ex-Ssh-Sk-Signing]]
+- [[Ex-Jar-Maven-Signing]]
+- [[Ex-Git-Context-Switch]]
+- [[Ex-Gab-New-Plugin]]
+- [[Ex-Diagnostics]]
+- [[Ex-Bootstrap-Machine]]

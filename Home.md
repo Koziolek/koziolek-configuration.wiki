@@ -86,3 +86,19 @@ hooki, konfiguracje usług. Ładowana z `~/.bashrc` przez `main.sh` tego repo.
 ## Dokumentacja techniczna — `test/`
 
 - [[Test-Guide]] — jak uruchamiać testy, konwencje mockowania, CI.
+
+## Przykłady
+
+Przepisy end-to-end łączące kilka funkcji/modułów do konkretnego celu —
+nie API reference (to jest wyżej, w „Dokumentacja techniczna").
+
+- [[Ex-Git-Hooks-Setup]] — setup nowego projektu git z hookami z `git/hook/`.
+- [[Ex-Fido2-Sudo]] — klucz U2F/FIDO2 jako metoda logowania do `sudo`.
+- [[Ex-Fido2-Fingerprint]] — konfiguracja odcisku palca na kluczu sprzętowym.
+- [[Ex-Gpg-Card-Signing]] — podpisywanie commitów kluczem GPG z karty OpenPGP.
+- [[Ex-Ssh-Sk-Signing]] — podpisywanie commitów kluczem SSH z FIDO2 (bez OpenPGP).
+- [[Ex-Jar-Maven-Signing]] — podpisywanie JAR-ów w buildzie Mavenem kluczem PIV.
+- [[Ex-Git-Context-Switch]] — przełączanie tożsamości git (praca/prywatne) per-repo.
+- [[Ex-Gab-New-Plugin]] — dodanie nowego systemu budowania do `get_and_build`.
+- [[Ex-Diagnostics]] — `hwinfo`/`run_diagnostic`/`netconf_diag` — kiedy które.
+- [[Ex-Bootstrap-Machine]] — bootstrap nowej maszyny od zera (`install.sh`).
