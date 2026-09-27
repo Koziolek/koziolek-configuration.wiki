@@ -24,6 +24,28 @@ hooki, konfiguracje usług. Ładowana z `~/.bashrc` przez `main.sh` tego repo.
 - [[Bash-Start-Window]] — `run_tmux`/`resize_to_full`/`print_logo` przy starcie okna.
 - [[Bash-Customs]] — `install_lib` per-maszyna (shunit2, BashMan, fix-comp...).
 
+## Dokumentacja techniczna — `bash/functions.d/`
+
+- [[Fd-000-Startup]] — `resize_to_full`/`run_tmux`/`print_logo`/`supports_colors` (nieeksportowane, tylko na czas ładowania `.bashrc`).
+- [[Fd-010-Log]] — `log_info`/`log_warn`/`log_error`/`log_man`, `print_stack_trace`.
+- [[Fd-015-Prompt]] — `are_you_sure`/`yes_or_no` (interaktywne y/n).
+- [[Fd-020-Process]] — `make_me_sudo`/`unmake_me_sudo`, `exterminatus`, `who_use_port`, `reswap`.
+- [[Fd-030-Java]] — `turn_async_profiler_on`/`_off`, `java_clear`.
+- [[Fd-040-Docker]] — `check_container_status`, `check_compose_status`, `start_compose_services`.
+- [[Fd-085-Text]] — `to_ascii`/`to_kebab_case`/`to_dot_case`/`remove_special`.
+- [[Fd-090-Image]] — `heif_to_png`, `resize_png`/`resize_jpg`.
+- [[Fd-095-Misc]] — `install_lib`, `weather`, `generate_month_dirs`, `tmux_dump`.
+- [[Fd-096-Apt-Gpg]] — `refresh_apt_gpg_keys`.
+- [[Fd-100-Get-And-Build]] — `get_and_build`/`gab`, system pluginów `gab_plugins/`.
+- [[Fd-110-Git-Context]] — `git_context`, plik `~/.config/git-context`.
+- [[Fd-120-Net-Diag]] — `netconf_diag`, diagnostyka zrywanych połączeń.
+- [[Fd-130-Screen]] — `detect_display_env`, `fake_poweroff`.
+- [[Fd-140-Diagnostic]] — `hwinfo`, `run_diagnostic` (most do `fix-comp`).
+- [[Fd-150-Fido2]] — klucze FIDO2/U2F: PIN, biometria, rejestracja do sudo.
+- [[Fd-155-Gpg-Card]] — podpisywanie commitów kluczem GPG z karty OpenPGP.
+- [[Fd-156-Ssh-Sk-Signing]] — podpisywanie commitów kluczem SSH z FIDO2 (bez OpenPGP).
+- [[Fd-157-Jar-Signing]] — podpisywanie plików JAR kluczem PKCS11 (aplet PIV) + integracja z Maven.
+
 ## Dokumentacja techniczna — `services/`
 
 - [[Services-Functions]] — `services_functions.sh`: orkiestracja

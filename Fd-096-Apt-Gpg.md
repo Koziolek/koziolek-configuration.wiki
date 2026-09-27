@@ -1,0 +1,46 @@
+# `bash/functions.d/096_apt_gpg.sh`
+
+Jedna funkcja: `refresh_apt_gpg_keys` — naprawia błędy `NO_PUBKEY` i
+wygasłe klucze GPG repozytoriów `apt`, bez ryzyka zaufania kluczowi dla
+**wszystkich** repozytoriów naraz. Wersja apt (Debian/Ubuntu/Vanilla);
+macOS odmawia w `contexts/darwin.sh` (`apt` nie istnieje) — patrz
+[[Konteksty|Contexts]].
+
+## `refresh_apt_gpg_keys`
+
+Krok po kroku:
+
+1. **Usuwa wygasłe klucze** — skanuje `/etc/apt/keyrings/imported-*.gpg`
+   (`gpg --show-keys | grep '[expired]'`), kasuje trafione, żeby dało się
+   je pobrać na nowo.
+2. Odpala `apt-get update`, przechwytuje **cały** output do analizy
+   (`|| true` — niezerowy kod wyjścia `apt-get update` przy błędach kluczy
+   jest oczekiwany, nie ma przerywać funkcji).
+3. **Wykrywa martwe repozytoria** (błędy `404`/brak pliku Release) —
+   wypisuje jako listę do ręcznego usunięcia z
+   `/etc/apt/sources.list.d/`, **nie** usuwa ich automatycznie.
+4. **Paruje brakujące klucze z URL-em repo**, które ich zażądało
+   (parsowanie linii `GPG error` z regexem łapiącym `NO_PUBKEY` +
+   poprzedzający URL) — potrzebne w kroku 6, żeby przypiąć klucz tylko do
+   *tego* repo.
+5. Dla każdego brakującego klucza: pobiera go z `hkps://keyserver.ubuntu.com`
+   do **tymczasowego, izolowanego keyringu** (`--no-default-keyring
+   --keyring $tmp`), pokazuje fingerprint (`log_man`) i **pyta o
+   potwierdzenie** (`are_you_sure`, patrz [[Fd-015-Prompt]]) przed
+   zaimportowaniem — żadny klucz nie trafia do systemu bez jawnej zgody.
+6. Zaakceptowany klucz eksportuje do `/etc/apt/keyrings/imported-<key>.gpg`
+   i **przypina go do konkretnego pliku źródła** przez `signed-by=` w
+   linii `deb` (sed na pasującym `sources.list`/`sources.list.d/*.list`) —
+   **celowo nie** `trusted.gpg.d`, bo to zaufałoby kluczowi dla **każdego**
+   repozytorium apt na maszynie, nie tylko tego jednego. Jeśli plik źródła
+   już ma `signed-by=` (przypięty do innego klucza) — pomija, nie nadpisuje.
+7. Jeśli cokolwiek naprawiono — ponowny `apt-get -qq update` na koniec.
+
+Funkcja jest **interaktywna** (wymaga potwierdzenia per klucz) i
+**idempotentna** w tym sensie, że powtórne uruchomienie na już naprawionym
+systemie po prostu zgłosi "Brak problemów z kluczami GPG".
+
+## Zobacz też
+
+- [[Fd-015-Prompt]] — `are_you_sure`, potwierdzenie importu klucza.
+- [[Konteksty|Contexts]] — cieniowanie na macOS (`apt` niedostępne).
