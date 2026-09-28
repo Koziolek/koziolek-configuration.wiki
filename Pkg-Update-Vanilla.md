@@ -13,9 +13,18 @@ Nagłówek pliku wylicza różnice względem [[Pkg-Update-Ubuntu]]:
   jest zainstalowany (bo Vanilla używa podmana — nikt nie potrzebuje
   repozytorium Dockera, a martwy wpis tylko zaśmieca `apt-get update`
   ostrzeżeniami).
-- Reszta (`asdf`, `difft`, `sdkman`, `gh`, `kubectl`, klucze GPG przez
+- Reszta (`asdf`, `difft`, `gh`, `kubectl`, klucze GPG przez
   [[Pkg-Gpg-Fix]]) — **identyczna** jak w wersji Ubuntu, bo kontener `apx`
   jest debianowy.
+- **`update_sdkman`** — wyjątek od powyższego: czyści zmienne proxy
+  (`http_proxy`/`https_proxy`/`HTTP_PROXY`/`HTTPS_PROXY`/`all_proxy`/
+  `ALL_PROXY`) na czas aktualizacji SDKMAN-a, jeśli są ustawione —
+  subsystem `apx` potrafi odziedziczyć je z hosta/podmana, przez co
+  SDKMAN/curl próbują łączyć się przez proxy, którego subsystem faktycznie
+  nie ma (patrz #125, ta sama poprawka co w [[Pkg-Initial-Vanilla]]).
+- **`safe_apt_install`** — jak w [[Pkg-Initial-Vanilla]]: pomija pakiety
+  bez kandydata instalacji na Debian sid z ostrzeżeniem zamiast przerywać
+  całą aktualizację (patrz #124).
 
 ## Zobacz też
 

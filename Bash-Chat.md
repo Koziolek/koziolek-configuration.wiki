@@ -16,7 +16,7 @@ Domyślne wartości: model `gpt-4o`, temperatura `0.7`, `max_tokens=1000`
 (`.senv.template` w repo dokumentuje tę zmienną — patrz [[Bash-Exports]],
 sekcja sekrety).
 
-Wewnętrzna struktura: trzy zagnieżdżone funkcje lokalne wewnątrz
+Wewnętrzna struktura: cztery zagnieżdżone funkcje lokalne wewnątrz
 `dżepetto` (`models`, `ask`, `precheck`, `usage`) — nie eksportowane,
 istnieją tylko w czasie wykonania `dżepetto`. Zapytania budowane przez
 `jq -n` (bezpieczne escapowanie JSON, nie ręczne sklejanie stringów),

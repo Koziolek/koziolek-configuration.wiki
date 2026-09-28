@@ -90,10 +90,12 @@ gałęzi>` przed commitem — stąd "squash" całej gałęzi w jeden commit, pot
 Kasuje **całą historię** bieżącej gałęzi i zastępuje jednym commitem ze
 stanu working tree, `git push --force`. Zabezpieczenia przed odpaleniem:
 
-- working tree musi być czyste (`git diff --quiet` + `--cached`) **i** bez
-  plików untracked (`git status --porcelain` — bez tej kontroli `git add -A`
-  zamiotłoby untracked pliki, np. przypadkowo leżący sekret, do nowej
-  "czystej" historii),
+- working tree musi być czyste — `git diff --quiet` + `git diff --cached
+  --quiet` (śledzone pliki bez zmian, staged i unstaged); **UWAGA:** to nie
+  obejmuje plików untracked — funkcja nie sprawdza `git status --porcelain`,
+  więc untracked pliki (w tym przypadkowo leżący sekret) mogą trafić do
+  nowej "czystej" historii, jeśli commit początkowy robi `git add -A` bez
+  `.gitignore` je wykluczającego,
 - odmawia na detached HEAD,
 - tworzy lokalny branch `backup-old-history` (nie push'owany) przed
   operacją — wycofanie opisane w komunikacie funkcji po zakończeniu,

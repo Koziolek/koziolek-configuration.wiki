@@ -21,8 +21,16 @@ Zmienne środowiskowe i `PATH` wspólne dla całej konfiguracji. Ładowany po
   gołego `docker`, żeby ten probe miał sens.
 - **`GPG_TTY`** — `$(tty)`, tylko gdy `[ -t 0 ]` (terminal interaktywny,
   inaczej `tty` zwróciłoby błąd w skryptach/CI). Potrzebne przez
-  `gpg-agent` do wyświetlenia promptu PIN — patrz strona modułu
-  `155_function_gpg_card.sh` pod [[Home]].
+  `gpg-agent` do wyświetlenia promptu PIN — patrz [[Fd-155-Gpg-Card]].
+- **`PRINTER`** — nazwa domyślnej drukarki (`L6170`) dla poleceń `lp`/`lpr`
+  wołanych bez `-d`.
+- **`CLAUDE_SKILL_CONFIG`** — `$WORKSPACE/ai/claude/config.json`, ścieżka do
+  pliku konfiguracyjnego czytanego przez skille Claude Code specyficzne dla
+  tej maszyny (osobne, prywatne repo `ai/claude` w `$WORKSPACE`, poza tym
+  repozytorium).
+- **`PATH`** — dokłada, w kolejności: shimy asdf
+  (`${ASDF_DATA_DIR:-$HOME/.asdf}/shims`) i `$HOME/.local/bin`, oba na
+  początek `PATH` (priorytet nad systemowymi wersjami tych samych narzędzi).
 - **Sekrety (`~/.senv`)** — tworzony automatycznie (tryb `400`) przy
   pierwszym uruchomieniu, jeśli nie istnieje; potem sourcowany. Tu, nie w
   repo, lądują klucze API i hasła — `.senv.template` w repo dokumentuje

@@ -19,9 +19,12 @@ Pięć wywołań `install_lib` (`bash/functions.d/095_function_misc.sh`) —
 klonuje każde repo do `$WORKSPACE_TOOLS/<nazwa>`, jeśli jeszcze nie
 istnieje (fast-path bez klonowania przy kolejnych uruchomieniach). Flaga
 `-e PLIK` wskazuje plik wykonywalny w sklonowanym repo, ale sam **nie**
-źródłuje go — dopiero `-x` włącza faktyczny `source` tego pliku (dla
-`shunit2`/`BashMan` w tym pliku; `FossFLOW`/`maven-bash-completion`/
-`fix-comp` mają tylko klon, bez sourcowania). `-p` (dla `fix-comp`) — repo
+źródłuje go — dopiero `-x` włącza faktyczny `source` tego pliku, i w tym
+pliku dotyczy to **tylko `BashMan`** (`bashman.sh`). `shunit2` dostaje
+`-e` bez `-x` — repo zostaje sklonowane, ale `shunit2.sh` **nie** jest
+sourcowany przy starcie powłoki (test runner go woła bezpośrednio, gdy
+trzeba — patrz [[Test-Guide]]). `FossFLOW`/`maven-bash-completion`/
+`fix-comp` mają tylko klon, bez `-e`/sourcowania. `-p` (dla `fix-comp`) — repo
 **prywatne**: najpierw sprawdza dostęp bez promptu o hasło/token; brak
 dostępu to ostrzeżenie i pominięcie, nie błąd przerywający resztę pliku.
 

@@ -10,16 +10,18 @@ whitelistowane w dispatcherze przez prefiks `hub_*`.
 | Funkcja | Alias | Działanie |
 |---|---|---|
 | `hub_amen` | `git amen-hub` | `git_vomit "$*"` (commit + push), potem `hub pull-request -m "$*"` — jedna komenda: commit → push → PR |
-| `hub_merge_pr NUMBER` | `git merge-hub` | wyszukuje PR o podanym numerze (`hub pr list -f %U%n`), merguje go, robi `git home` + `git push` |
+| `hub_merge_pr NUMBER` | `git merge-hub` | wyszukuje PR o podanym numerze (`hub pr list -f %U%n`), przełącza na gałąź domyślną (`git home`), merguje PR, `git push` |
 
 ### `hub_merge_pr`
 
 Bez argumentu — `log_man` z instrukcją użycia i `return 1`. Jeśli podany
 numer nie pasuje do żadnego otwartego PR — wypisuje listę dostępnych PR-ów
-i kończy błędem, zamiast cichego niepowodzenia `hub merge`. Po mergu robi
-`git_home` (checkout + pull gałęzi domyślnej — patrz [[Git-Functions]]),
-więc po udanym merge zostajesz na zaktualizowanej gałęzi domyślnej, nie na
-zmergowanej gałęzi feature.
+i kończy błędem, zamiast cichego niepowodzenia `hub merge`. Kolejność
+kroków: najpierw `git_home` (checkout + pull gałęzi domyślnej — patrz
+[[Git-Functions]]), **dopiero potem** `hub merge`, na końcu `git push` —
+`hub merge` scala PR w gałąź, na której akurat się jest, więc przełączenie
+na gałąź domyślną musi poprzedzać merge, nie następować po nim. Efekt
+końcowy: po udanym merge zostajesz na zaktualizowanej gałęzi domyślnej.
 
 ## Testy
 

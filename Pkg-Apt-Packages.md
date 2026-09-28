@@ -17,7 +17,7 @@ pobrać reszty zasobów przy uruchomieniu przez `curl | bash`.
 | `system_tools` | `git vim unzip zip tree tmux htop thefuck neofetch hub xdotool` + klient PostgreSQL |
 | `security_tools` | `gnupg gnupg2 libpam-u2f fido2-tools scdaemon pcscd openssh-client opensc` |
 | `graphics_libs` | biblioteki Mesa/OpenGL/Vulkan |
-| `gui_libs` | GConf/GTK dla aplikacji GUI |
+| `gui_libs` | `libgdk-pixbuf2.0-0 libxcb-xtest0 libxcb-xinerama0` (GConf usunięty — zniknął z Debiana/Ubuntu lata temu) |
 | `image_tools` | `libheif-examples` (konwersja HEIC — patrz [[Fd-090-Image]]) |
 | `diag_tools` | `memtester stress-ng dmidecode pciutils lm-sensors smartmontools nvme-cli gdb libinput-tools rocminfo` |
 | `boxes_vm` | `gnome-boxes qemu-kvm libvirt-daemon-system` |

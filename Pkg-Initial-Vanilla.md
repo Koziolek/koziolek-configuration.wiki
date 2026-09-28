@@ -46,6 +46,20 @@ fi
 Wspólna lista pakietów apt: [[Pkg-Apt-Packages]] — **ta sama** co Ubuntu,
 bo kontener `apx` jest debianowy.
 
+## Dwie poprawki swoiste dla tego skryptu (baza Debian sid + subsystem `apx`)
+
+- **`safe_apt_install`** — Debian sid ma inny zestaw kandydatów pakietów
+  niż Ubuntu (trwające transformacje nazw, np. `libgdk-pixbuf2.0-0`);
+  funkcja sprawdza `apt-cache policy` przed instalacją i **pomija** pakiet
+  bez kandydata z ostrzeżeniem, zamiast wywalać całą instalację przez
+  jeden brakujący pakiet (patrz #124).
+- **`install_sdkman`** — subsystem `apx` (kontener podman) potrafi mieć w
+  środowisku `http_proxy`/`https_proxy`/`HTTP_PROXY`/`HTTPS_PROXY`/
+  `all_proxy`/`ALL_PROXY` odziedziczone z hosta/podmana, poza kontrolą tego
+  repo. SDKMAN/curl honorują te zmienne automatycznie i próbują łączyć się
+  przez proxy, którego subsystem faktycznie nie ma — funkcja czyści je na
+  czas instalacji SDKMAN-a, odwracalnie (patrz #125).
+
 `install_podman_compose` na końcu wypisuje wskazówkę o
 `systemctl --user enable --now podman.socket` + `DOCKER_HOST` (dla
 narzędzi po API Dockera, np. `ctop`) — kontekst `vanilla`

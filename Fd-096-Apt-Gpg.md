@@ -34,6 +34,14 @@ Krok po kroku:
    **celowo nie** `trusted.gpg.d`, bo to zaufałoby kluczowi dla **każdego**
    repozytorium apt na maszynie, nie tylko tego jednego. Jeśli plik źródła
    już ma `signed-by=` (przypięty do innego klucza) — pomija, nie nadpisuje.
+   Jeśli **żaden** plik źródła nie pasuje do hosta klucza (dopasowanie po
+   `grep host sources.list*`) — klucz i tak zostaje zapisany w
+   `/etc/apt/keyrings/`, ale bez podpięcia; funkcja tylko ostrzega
+   (`log_warn`: "Nie znaleziono pliku źródła... dowiąż ręcznie") i liczy
+   przypadek w `$unbound`, licząc się z tym, że `apt` nadal będzie zgłaszał
+   `NO_PUBKEY` dla tego repo — to **nie** jest błąd funkcji (`failed`
+   zostaje niezmienione, wynik zwrotny to nadal sukces, jeśli inne klucze
+   się udały).
 7. Jeśli cokolwiek naprawiono — ponowny `apt-get -qq update` na koniec.
 
 Funkcja jest **interaktywna** (wymaga potwierdzenia per klucz) i
