@@ -130,6 +130,20 @@ Celowo. Wszystko, czego Ubuntu potrzebuje, dziedziczy z `linux.sh` i
   `/run/host/etc/resolv.conf`) — DNS w subsystemie `apx` bywa niedostępny bez
   tego.
 
+Dwie dalsze specyficzne dla Vanilli poprawki żyją nie w `vanilla.sh`, tylko
+w `packages/initial_packages_vanilla.sh`/`update_packages_vanilla.sh` (baza
+= Debian sid, więc apt tam ma inny zestaw kandydatów pakietów niż na
+Ubuntu, a subsystem `apx` potrafi dziedziczyć proxy z hosta/podmana):
+
+- **`safe_apt_install`** — wykrywa pakiety bez kandydata instalacji
+  (`apt-cache policy`) i pomija je z ostrzeżeniem zamiast wywalać całą
+  instalację (np. `libgdk-pixbuf2.0-0` na sid, patrz #124).
+- **`install_sdkman`/`update_sdkman`** — czyszczą `http_proxy`/`https_proxy`/
+  `HTTP_PROXY`/`HTTPS_PROXY`/`all_proxy`/`ALL_PROXY` na czas instalacji/
+  aktualizacji SDKMAN-a, jeśli są ustawione — subsystem `apx` potrafi
+  odziedziczyć je z hosta/podmana, przez co SDKMAN/curl próbują łączyć się
+  przez proxy, którego subsystem faktycznie nie ma (patrz #125).
+
 ### `wsl.sh` — Windows Subsystem for Linux
 
 `in-window` → `wslview` zamiast `xdg-open`/domyślnego z `linux.sh` — WSL nie

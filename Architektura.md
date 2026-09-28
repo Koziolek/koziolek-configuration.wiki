@@ -64,6 +64,10 @@ generalną, nie tylko konwencją nazewniczą.
 | `120_*` | diagnostyka sieci |
 | `130_*` | `detect_display_env()` (gnome/sway/wlroots/x11/wayland; `darwin` cieniuje) |
 | `140_*` | `hwinfo()` + `run_diagnostic()` (patrz niżej) |
+| `150_*` | zarządzanie kluczami sprzętowymi FIDO2/U2F (`fido2_*`) |
+| `155_*` | podpisywanie commitów kluczem GPG z karty OpenPGP |
+| `156_*` | podpisywanie commitów kluczem SSH `ed25519-sk` (FIDO2 bez apletu OpenPGP) |
+| `157_*` | podpisywanie plików JAR kluczem sprzętowym przez PKCS11 (aplet PIV) |
 
 Numer niski = ładuje się wcześniej = to, na czym inne pliki mogą polegać
 (logowanie, kolory). Nowe funkcje dostają numer odpowiadający temu, w jakiej
@@ -120,6 +124,36 @@ repo `fix-comp` (`$WORKSPACE_TOOLS/fix-comp`, klonowanego przez `install_lib -p`
 w `bash_customs.sh`), z dowolnego katalogu roboczego — skrypt liczy swoją
 lokalizację przez `${BASH_SOURCE[0]}`, nie `$PWD`, więc logi zawsze trafiają do
 `fix-comp/logs`.
+
+### Podpisywanie sprzętowe: FIDO2, GPG-karta, SSH-sk, JAR/PKCS11 (`150`–`157`)
+
+Cztery moduły, każdy niezależny od maszyny (klucz prywatny żyje wyłącznie na
+urządzeniu, konfiguracja odtwarzalna na dowolnym hoście):
+
+- **`150_function_fido2.sh`** — zarządzanie kluczem FIDO2/U2F samym w sobie
+  (PIN, enrollment biometrii, wpisy `sudo` w `~/.config/Yubico/u2f_keys`).
+  Wykrywanie przez `fido2-token -L` (libfido2), przenośne, dowolna marka.
+  Szczegóły: [[Fd-150-Fido2]].
+- **`155_function_gpg_card.sh`** — podpisywanie commitów kluczem GPG z karty
+  OpenPGP (fingerprint z `gpg --card-status --with-colons`, import klucza
+  publicznego, `git config --global` do **stuba** `~/.gitconfig`, nie do
+  `git_config.template`). Szczegóły: [[Fd-155-Gpg-Card]].
+- **`156_function_ssh_sk_signing.sh`** — podpisywanie commitów kluczem SSH
+  `ed25519-sk` z klucza FIDO2 **bez** apletu OpenPGP (np. Thetis BioFP+):
+  klucz resident, odtwarzany na nowej maszynie przez `ssh-keygen -K`.
+  Szczegóły: [[Fd-156-Ssh-Sk-Signing]].
+- **`157_function_jar_signing.sh`** — podpisywanie plików JAR przez
+  `jarsigner -storetype PKCS11` (moduł OpenSC), wymaga **apletu PIV** karty
+  (X.509 cert + klucz RSA/EC wygenerowany na karcie) — klucze czysto FIDO2
+  z `156` **nie** obsłużą tego mechanizmu. Integracja z Mavenem przez
+  idempotentny insert oznaczonego bloku do `~/.m2/settings.xml`, bez
+  parsowania/przepisywania całego pliku. Szczegóły: [[Fd-157-Jar-Signing]].
+
+**Dlaczego cztery osobne pliki, nie jeden:** każdy moduł zależy od innego
+sprzętu/apletu karty (FIDO2 vs OpenPGP vs PIV) i innego narzędzia CLI
+(`fido2-token` vs `gpg` vs `ssh-keygen` vs `jarsigner`/`pkcs11-tool`) — dają
+się włączać niezależnie, mockować niezależnie w testach, i nie każdy
+fizyczny klucz obsługuje wszystkie cztery na raz.
 
 ## Podsystem git (`git/`)
 
@@ -188,9 +222,23 @@ wymóg `rustc` ponad to, co daje `asdf`.
 ## Testowanie
 
 `test/run.sh` — Docker na Linux (`--native` na macOS omija Dockera). Buduje
-obrazy z `test/Dockerfile-unit`/`test/Dockerfile-e2e(-redhat)`, deleguje do
-`test/run-inside.sh`, który odpala `test_*.sh` z `test/unit/`,
+obrazy z `test/Dockerfile-unit`/`test/Dockerfile-e2e(-redhat|-vanilla|-certs)`,
+deleguje do `test/run-inside.sh`, który odpala `test_*.sh` z `test/unit/`,
 `test/integration/` (+ warianty `linux/`/`darwin/`) przez `shunit2`.
+
+Warianty e2e (`--e2e`, `--e2e-local`, `--e2e-redhat`, `--e2e-vanilla`,
+`--e2e-certs`) budują obraz z **lokalnym** skryptem (`COPY`, nie `curl` z
+GitHuba — testują bieżące, niezacommitowane zmiany) i uruchamiają go w
+kontenerze; każdy dostaje nazwę wg wzorca
+`KOZIOLEK_CONFIGURATION_<rodzaj>_<TIMESTAMP>` (`TIMESTAMP` liczony raz na
+przebieg `test/run.sh`), nie losową nazwę z Dockera. Od #128 wszystkie
+żądane warianty e2e odpalane są **równolegle w tle** (helpery `_e2e_start`/
+`_e2e_finish`, na kształt testcontainers) zamiast jeden po drugim — każdy
+job przechwytuje swój output do pliku tymczasowego, żeby równoległe
+`docker build`/`docker run` nie przeplatały się na terminalu; wyniki
+odtwarzane po kolei dopiero po zakończeniu wszystkich jobów. Budowanie
+obrazów i etap unit/integration zostają sekwencyjne. Szczegóły:
+[[Test-Guide]].
 
 CI (`.github/workflows/test.yml`) uruchamia `test/run-inside.sh` **bezpośrednio
 na `ubuntu-latest`, bez Dockera** — na push/PR do `master`, tylko

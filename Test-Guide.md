@@ -29,6 +29,16 @@ finalne podsumowanie nigdy by nie odpaliły po jakimkolwiek wcześniejszym
 fail-u (historyczny bug, naprawiony — patrz commit "nie przerywaj
 test/run.sh przy fail wcześniejszego etapu").
 
+Od #128 żądane warianty `--e2e-*` odpalają się **równolegle w tle**, nie
+jeden po drugim: helper `_e2e_start` startuje każdy wariant (build+run+
+weryfikacja kontenera) w tle od razu, przechwytując cały jego output do
+pliku tymczasowego (`$RESULTS_DIR/.e2e-parallel-<klucz>.log`) — równoległe
+`docker build`/`docker run` przeplatałyby output na terminalu bez tego.
+Dopiero gdy wszystkie żądane warianty zostaną odpalone, `_e2e_finish`
+czeka po kolei na każdy z nich, odtwarza jego log i mapuje kod wyjścia na
+dotychczasowe zmienne `E2E*_EXIT`. Budowanie obrazów i etap unit/
+integration zostają sekwencyjne.
+
 ## Nazwy kontenerów
 
 Kontenery Docker uruchamiane przez `test/run.sh` i `test/e2e/*.sh` mają
