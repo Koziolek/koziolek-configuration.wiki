@@ -21,8 +21,8 @@ systemowych.
 
 `system_tools` niesie te same pakiety bezpieczeństwa co apt
 ([[Pkg-Apt-Packages]]) — `pam-u2f`/`libfido2` ([[Fd-150-Fido2]]), `gnupg`/
-`pinentry-mac` ([[Fd-155-Gpg-Card]]), `openssh` ([[Fd-156-Ssh-Sk-Signing]]),
-`opensc` ([[Fd-157-Jar-Signing]]).
+`pinentry-mac`/`openssh` (oba backendy [[Fd-155-Git-Signing]]),
+`opensc` ([[Fd-157-Maven-Signing]]).
 
 ## Zobacz też
 

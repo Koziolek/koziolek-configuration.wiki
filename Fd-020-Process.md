@@ -3,7 +3,7 @@
 Zarządzanie procesami, portami i uprawnieniami root. Dostarcza
 `make_me_sudo`/`unmake_me_sudo` — parę funkcji, na której opiera się
 większość innych modułów w repo wymagających roota (moduły `services/`,
-`155_function_gpg_card.sh`, `156_.../157_...`, i inne).
+`155_function_git_signing.sh`, `157_function_maven_signing.sh`, i inne).
 
 ## Funkcje
 

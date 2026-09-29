@@ -78,8 +78,8 @@ Dwa wzorce współistnieją:
    tylko wynik końcowy.
 
 Obie konwencje widać obok siebie w testach modułów podpisywania
-sprzętowego ([[Fd-155-Gpg-Card]], [[Fd-156-Ssh-Sk-Signing]],
-[[Fd-157-Jar-Signing]]) i w [[Services-Functions]]
+sprzętowego ([[Fd-155-Git-Signing]], [[Fd-157-Maven-Signing]]) i w
+[[Services-Functions]]
 (`test/unit/test_services_functions.sh`, mock `keytool`).
 
 ## CI

@@ -31,7 +31,7 @@ jednocześnie zwraca wartość przez `echo`, log **zanieczyszcza** przechwycony
 wynik, chyba że wołający jawnie przekieruje logi na stderr wokół takiego
 wywołania. Ten problem i jego rozwiązanie (blok `{ ... } >&2`) opisany jest
 wprost w komentarzach `_fido2_resolve_device` ([[Fd-150-Fido2]]) i
-`_gpg_card_require` ([[Fd-155-Gpg-Card]]).
+`_gpg_card_require` ([[Fd-155-Git-Signing]]).
 
 ### `log_error` — dodatkowo stack trace
 
@@ -50,6 +50,6 @@ używany przez `exterminatus`/`git_exterminatus` (patrz [[Fd-020-Process]],
 ## Zobacz też
 
 - [[Bash-Colors]] — zmienne `$C_*` używane jako prefiksy kolorów.
-- [[Fd-150-Fido2]] / [[Fd-155-Gpg-Card]] — przykłady funkcji, które muszą
+- [[Fd-150-Fido2]] / [[Fd-155-Git-Signing]] — przykłady funkcji, które muszą
   jawnie przekierować logi na stderr, żeby nie zanieczyścić przechwyconego
   `$(...)`.

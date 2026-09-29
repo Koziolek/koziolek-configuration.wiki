@@ -8,7 +8,7 @@ Central przez Sonatype Central — bez karty z apletem PIV/OpenPGP.
 > [[Ex-Jar-Maven-Signing]]. Masz kartę z apletem OpenPGP? Użyj
 > [[Ex-Gpg-Card-Signing]] (klucz nigdy nie opuszcza karty). Ten przykład
 > jest na sytuację, gdy klucz sprzętowy jest czystym FIDO2 (np. Thetis
-> BioFP+) i żadne z powyższych się nie da — patrz [[Fd-158-Gpg-Sw-Signing]].
+> BioFP+) i żadne z powyższych się nie da — patrz [[Fd-157-Maven-Signing]].
 
 ## 1. Jedno polecenie na cały setup
 
@@ -83,8 +83,8 @@ gpg_maven_disable    # usuwa tylko profil gpg-sw-signing, reszta settings.xml zo
 
 ## Zobacz też
 
-- [[Fd-158-Gpg-Sw-Signing]] — pełna dokumentacja modułu.
-- [[Fd-157-Jar-Signing]] / [[Ex-Jar-Maven-Signing]] — podpis samego JAR-a
-  przez PKCS11/PIV, inny mechanizm.
+- [[Fd-157-Maven-Signing]] / [[Ex-Jar-Maven-Signing]] — pełna dokumentacja
+  modułu, w tym podpis samego JAR-a przez PKCS11/PIV (inny backend, ten
+  sam plik).
 - [[Ex-Gpg-Card-Signing]] — jeśli karta ma aplet OpenPGP, klucz nigdy nie
   opuszcza karty.

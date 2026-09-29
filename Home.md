@@ -35,17 +35,15 @@ hooki, konfiguracje usług. Ładowana z `~/.bashrc` przez `main.sh` tego repo.
 - [[Fd-085-Text]] — `to_ascii`/`to_kebab_case`/`to_dot_case`/`remove_special`.
 - [[Fd-090-Image]] — `heif_to_png`, `resize_png`/`resize_jpg`.
 - [[Fd-095-Misc]] — `install_lib`, `weather`, `generate_month_dirs`, `tmux_dump`.
-- [[Fd-096-Apt-Gpg]] — `refresh_apt_gpg_keys`.
+- [[Fd-096-Apt-Trust]] — `refresh_apt_gpg_keys`.
 - [[Fd-100-Get-And-Build]] — `get_and_build`/`gab`, system pluginów `gab_plugins/`.
 - [[Fd-110-Git-Context]] — `git_context`, plik `~/.config/git-context`.
 - [[Fd-120-Net-Diag]] — `netconf_diag`, diagnostyka zrywanych połączeń.
 - [[Fd-130-Screen]] — `detect_display_env`, `fake_poweroff`.
 - [[Fd-140-Diagnostic]] — `hwinfo`, `run_diagnostic` (most do `fix-comp`).
 - [[Fd-150-Fido2]] — klucze FIDO2/U2F: PIN, biometria, rejestracja do sudo.
-- [[Fd-155-Gpg-Card]] — podpisywanie commitów kluczem GPG z karty OpenPGP.
-- [[Fd-156-Ssh-Sk-Signing]] — podpisywanie commitów kluczem SSH z FIDO2 (bez OpenPGP).
-- [[Fd-157-Jar-Signing]] — podpisywanie plików JAR kluczem PKCS11 (aplet PIV) + integracja z Maven.
-- [[Fd-158-Gpg-Sw-Signing]] — podpisywanie artefaktów Mavena softwarowym kluczem PGP (Maven Central), gdy nie ma apletu PIV/OpenPGP.
+- [[Fd-155-Git-Signing]] — podpisywanie commitów: GPG-karta (OpenPGP) + SSH-sk (FIDO2 bez OpenPGP), dwa backendy.
+- [[Fd-157-Maven-Signing]] — podpisywanie artefaktów Mavena: JAR/PKCS11 (aplet PIV) + GPG software (Maven Central), dwa backendy.
 
 ## Dokumentacja techniczna — `services/`
 

@@ -58,17 +58,15 @@ generalną, nie tylko konwencją nazewniczą.
 | `085_*` | tekst |
 | `090_*` | obraz |
 | `095_*` | różne |
-| `096_*` | apt/GPG |
+| `096_*` | zaufanie kluczy repo apt (`refresh_apt_gpg_keys`) — inna domena niż `15X` niżej |
 | `100_*` | `get_and_build` (patrz niżej) |
 | `110_*` | `git_context` |
 | `120_*` | diagnostyka sieci |
 | `130_*` | `detect_display_env()` (gnome/sway/wlroots/x11/wayland; `darwin` cieniuje) |
 | `140_*` | `hwinfo()` + `run_diagnostic()` (patrz niżej) |
 | `150_*` | zarządzanie kluczami sprzętowymi FIDO2/U2F (`fido2_*`) |
-| `155_*` | podpisywanie commitów kluczem GPG z karty OpenPGP |
-| `156_*` | podpisywanie commitów kluczem SSH `ed25519-sk` (FIDO2 bez apletu OpenPGP) |
-| `157_*` | podpisywanie plików JAR kluczem sprzętowym przez PKCS11 (aplet PIV) |
-| `158_*` | podpisywanie artefaktów Mavena softwarowym kluczem PGP (Maven Central) |
+| `155_*` | podpisywanie commitów: GPG-karta (OpenPGP) + SSH-sk (FIDO2 bez OpenPGP), dwa backendy |
+| `157_*` | podpisywanie artefaktów Mavena: JAR/PKCS11 (aplet PIV) + GPG software (Maven Central), dwa backendy |
 
 Numer niski = ładuje się wcześniej = to, na czym inne pliki mogą polegać
 (logowanie, kolory). Nowe funkcje dostają numer odpowiadający temu, w jakiej
@@ -126,49 +124,56 @@ w `bash_customs.sh`), z dowolnego katalogu roboczego — skrypt liczy swoją
 lokalizację przez `${BASH_SOURCE[0]}`, nie `$PWD`, więc logi zawsze trafiają do
 `fix-comp/logs`.
 
-### Podpisywanie sprzętowe/softwarowe: FIDO2, GPG-karta, SSH-sk, JAR/PKCS11, GPG-sw (`150`–`158`)
+### Podpisywanie sprzętowe/softwarowe: FIDO2, git, Maven (`150`, `155`, `157`)
 
-Pięć modułów. Cztery pierwsze niezależne od maszyny (klucz prywatny żyje
-wyłącznie na urządzeniu, konfiguracja odtwarzalna na dowolnym hoście);
-piąty (`158`) to celowy wyjątek — softwarowy fallback na sytuacje, gdy
-sprzęt nie obsługuje żadnej z powyższych metod:
+Trzy pliki, pogrupowane wg **celu** (co podpisujesz), nie wg sprzętu —
+do 2026-09 był to klaster sześciu plików (`096`, `150`, `155`, `156`,
+`157`, `158`) pogrupowanych wg backendu (GPG-karta osobno od SSH-sk,
+JAR/PKCS11 osobno od GPG software), mimo że w obu przypadkach to dwa
+alternatywne sposoby osiągnięcia tego samego celu. `155` i `157` trzymają
+teraz po **dwa** backendy w jednym pliku, w osobnych sekcjach:
 
 - **`150_function_fido2.sh`** — zarządzanie kluczem FIDO2/U2F samym w sobie
   (PIN, enrollment biometrii, wpisy `sudo` w `~/.config/Yubico/u2f_keys`).
   Wykrywanie przez `fido2-token -L` (libfido2), przenośne, dowolna marka.
+  Niezależne od maszyny (klucz prywatny żyje wyłącznie na urządzeniu).
   Szczegóły: [[Fd-150-Fido2]].
-- **`155_function_gpg_card.sh`** — podpisywanie commitów kluczem GPG z karty
-  OpenPGP (fingerprint z `gpg --card-status --with-colons`, import klucza
+- **`155_function_git_signing.sh`** — podpisywanie **commitów git**, dwa
+  backendy zależne od tego, czy klucz ma aplet OpenPGP: **GPG-karta**
+  (fingerprint z `gpg --card-status --with-colons`, import klucza
   publicznego, `git config --global` do **stuba** `~/.gitconfig`, nie do
-  `git_config.template`). Szczegóły: [[Fd-155-Gpg-Card]].
-- **`156_function_ssh_sk_signing.sh`** — podpisywanie commitów kluczem SSH
-  `ed25519-sk` z klucza FIDO2 **bez** apletu OpenPGP (np. Thetis BioFP+):
-  klucz resident, odtwarzany na nowej maszynie przez `ssh-keygen -K`.
-  Szczegóły: [[Fd-156-Ssh-Sk-Signing]].
-- **`157_function_jar_signing.sh`** — podpisywanie plików JAR przez
-  `jarsigner -storetype PKCS11` (moduł OpenSC), wymaga **apletu PIV** karty
-  (X.509 cert + klucz RSA/EC wygenerowany na karcie) — klucze czysto FIDO2
-  z `156` **nie** obsłużą tego mechanizmu. Integracja z Mavenem przez
-  idempotentny insert oznaczonego bloku do `~/.m2/settings.xml`, bez
-  parsowania/przepisywania całego pliku. Szczegóły: [[Fd-157-Jar-Signing]].
-- **`158_function_gpg_sw_signing.sh`** — podpisywanie **artefaktów Mavena**
-  (`maven-gpg-plugin`, publikacja na Maven Central) softwarowym kluczem
-  PGP, dla kluczy bez apletu PIV/OpenPGP (np. czysty FIDO2 — Thetis
-  BioFP+ z `156`/`157` **nie** obsłuży żadnej z metod `155`/`157`). Klucz
-  leży w zwykłym keyringu `~/.gnupg`, chroniony tylko passphrase — jedyny
-  moduł z tej piątki, gdzie klucz prywatny **nie** żyje na osobnym
-  urządzeniu. Reużywa wprost helperów manipulacji `~/.m2/settings.xml`
-  zdefiniowanych w `157` (inny oznaczony blok/profil — `gpg-sw-signing`
-  zamiast `jar-hw-signing`, więc oba współistnieją). Jedno polecenie na
-  cały proces: `gpg_sw_setup` (generuj → eksportuj na keyserver → dopnij
-  do Mavena). Szczegóły: [[Fd-158-Gpg-Sw-Signing]].
+  `git_config.template`) i **SSH-sk** (klucz `ed25519-sk` **resident** na
+  urządzeniu FIDO2 bez apletu OpenPGP, np. Thetis BioFP+, odtwarzany na
+  nowej maszynie przez `ssh-keygen -K`). Oba niezależne od maszyny (klucz
+  prywatny tylko na karcie/urządzeniu); `gpg_git_setup`/`ssh_sk_git_setup`
+  wzajemnie się nadpisują (`gpg.format`), aktywna jedna metoda naraz.
+  Szczegóły: [[Fd-155-Git-Signing]].
+- **`157_function_maven_signing.sh`** — podpisywanie **artefaktów Mavena**,
+  dwa backendy: **JAR/PKCS11** (`jarsigner -storetype PKCS11` przez moduł
+  OpenSC, wymaga **apletu PIV** karty — X.509 cert + klucz RSA/EC
+  wygenerowany na karcie; klucze czysto FIDO2 **nie** obsłużą tego
+  mechanizmu) i **GPG software** (`maven-gpg-plugin`, publikacja na Maven
+  Central, klucz w zwykłym keyringu `~/.gnupg` — jedyny backend z tej
+  trójki, gdzie klucz prywatny **nie** żyje na osobnym urządzeniu, dla
+  maszyn/kluczy bez apletu PIV/OpenPGP). Oba backendy dzielą helpery
+  manipulacji `~/.m2/settings.xml` (`_maven_settings_*`) — idempotentny
+  insert oznaczonego bloku, różny profil (`jar-hw-signing` vs
+  `gpg-sw-signing`), bez parsowania/przepisywania całego pliku. Merge
+  dwóch dawnych plików (`157`+`158`) usunął ukrytą zależność
+  międzyplikową: dawny `158` polegał po cichu na tym, że `157` ładuje się
+  wcześniej alfabetycznie (`source_directory()`), żeby mieć dostęp do
+  tych helperów. Szczegóły: [[Fd-157-Maven-Signing]].
 
-**Dlaczego osobne pliki, nie jeden:** każdy moduł zależy od innego
-sprzętu/apletu karty (FIDO2 vs OpenPGP vs PIV) albo — w przypadku `158` —
-świadomie od żadnego, i innego narzędzia CLI (`fido2-token` vs `gpg` vs
-`ssh-keygen` vs `jarsigner`/`pkcs11-tool`) — dają się włączać niezależnie,
-mockować niezależnie w testach, i nie każdy fizyczny klucz obsługuje
-wszystkie metody na raz.
+**Dlaczego trzy pliki, nie sześć:** grupowanie wg celu (podpis commita
+vs podpis artefaktu Mavena) czytelniejsze niż wg backendu — kto szuka
+"jak podpisać commit" trafia w jedno miejsce niezależnie od posiadanego
+sprzętu, zamiast zgadywać, czy jego klucz to `155` czy `156`. Wewnątrz
+pliku sekcje pozostają rozdzielone (różne narzędzia CLI: `gpg` vs
+`ssh-keygen`, `jarsigner`/`pkcs11-tool` vs `gpg`/`curl`) — merge nie
+znaciera bare-metal różnic w wymaganiach sprzętowych, tylko usuwa
+sztuczny podział plikowy tam, gdzie logika i tak w końcu się styka
+(wspólne helpery `~/.m2/settings.xml`, wzajemne nadpisywanie
+`gpg.format`).
 
 ## Podsystem git (`git/`)
 

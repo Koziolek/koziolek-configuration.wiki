@@ -1,10 +1,16 @@
-# `bash/functions.d/096_apt_gpg.sh`
+# `bash/functions.d/096_function_apt_trust.sh`
 
 Jedna funkcja: `refresh_apt_gpg_keys` — naprawia błędy `NO_PUBKEY` i
 wygasłe klucze GPG repozytoriów `apt`, bez ryzyka zaufania kluczowi dla
 **wszystkich** repozytoriów naraz. Wersja apt (Debian/Ubuntu/Vanilla);
 macOS odmawia w `contexts/darwin.sh` (`apt` nie istnieje) — patrz
 [[Konteksty]].
+
+> Nazwa pliku celowo bez „gpg" (inaczej niż do 2026: `096_apt_gpg.sh`) —
+> mimo że funkcja woła `gpg` pod spodem, to zupełnie inna domena niż
+> klaster [[Fd-155-Git-Signing]]/[[Fd-157-Maven-Signing]] niżej: zaufanie
+> kluczy repozytoriów apt, nie tożsamość/podpis. Stara nazwa sugerowała
+> mylnie przynależność do tamtej grupy.
 
 ## `refresh_apt_gpg_keys`
 

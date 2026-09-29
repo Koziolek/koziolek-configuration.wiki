@@ -42,7 +42,7 @@ całego skryptu.
 
 `install_apps` (Spotify) przypina klucz GPG przez `signed-by=` do
 własnego pliku źródła, nie `trusted.gpg.d` — ten sam wzorzec co
-[[Fd-096-Apt-Gpg]]/[[Pkg-Gpg-Fix]].
+[[Fd-096-Apt-Trust]]/[[Pkg-Gpg-Fix]].
 
 ## Zobacz też
 

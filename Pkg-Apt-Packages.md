@@ -23,8 +23,8 @@ pobrać reszty zasobów przy uruchomieniu przez `curl | bash`.
 | `boxes_vm` | `gnome-boxes qemu-kvm libvirt-daemon-system` |
 
 `security_tools` mapuje wprost na wymagania modułów podpisywania
-sprzętowego: `scdaemon`/`pcscd` dla [[Fd-155-Gpg-Card]], `openssh-client`
-dla [[Fd-156-Ssh-Sk-Signing]], `opensc` dla [[Fd-157-Jar-Signing]].
+sprzętowego (oba backendy [[Fd-155-Git-Signing]]): `scdaemon`/`pcscd` dla
+GPG-karty, `openssh-client` dla SSH-sk; `opensc` dla [[Fd-157-Maven-Signing]].
 
 ## Zobacz też
 

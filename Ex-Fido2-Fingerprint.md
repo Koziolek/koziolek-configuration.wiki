@@ -60,7 +60,7 @@ Zarejestrowany odcisk jest gotowy do użycia jako weryfikacja przy:
 
 - [[Ex-Fido2-Sudo]] — logowanie do `sudo`.
 - [[Ex-Ssh-Sk-Signing]] — podpis commitów SSH (domyślnie
-  `verify-required`, patrz [[Fd-156-Ssh-Sk-Signing]]).
+  `verify-required`, patrz [[Fd-155-Git-Signing]]).
 
 ## Zobacz też
 

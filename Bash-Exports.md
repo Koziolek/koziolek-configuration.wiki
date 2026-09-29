@@ -21,7 +21,7 @@ Zmienne środowiskowe i `PATH` wspólne dla całej konfiguracji. Ładowany po
   gołego `docker`, żeby ten probe miał sens.
 - **`GPG_TTY`** — `$(tty)`, tylko gdy `[ -t 0 ]` (terminal interaktywny,
   inaczej `tty` zwróciłoby błąd w skryptach/CI). Potrzebne przez
-  `gpg-agent` do wyświetlenia promptu PIN — patrz [[Fd-155-Gpg-Card]].
+  `gpg-agent` do wyświetlenia promptu PIN — patrz [[Fd-155-Git-Signing]].
 - **`PRINTER`** — nazwa domyślnej drukarki (`L6170`) dla poleceń `lp`/`lpr`
   wołanych bez `-d`.
 - **`CLAUDE_SKILL_CONFIG`** — `$WORKSPACE/ai/claude/config.json`, ścieżka do

@@ -18,7 +18,7 @@ Znajduje moduł OpenSC (`opensc-pkcs11.so`), weryfikuje że na karcie jest
 certyfikat do podpisu, zapisuje
 `~/.config/git-configuration-signing/pkcs11.cfg`. Wypisuje wykryty alias
 certu (albo prosi o `JAR_PKCS11_ALIAS`, jeśli na karcie jest więcej niż
-jeden cert — patrz [[Fd-157-Jar-Signing]]).
+jeden cert — patrz [[Fd-157-Maven-Signing]]).
 
 ## 2. Sprawdź, że działa
 
@@ -35,7 +35,7 @@ jar_maven_setup
 
 Wystawia `jarsigner.*` jako domyślnie aktywny profil `jar-hw-signing` w
 `~/.m2/settings.xml` — **bez** ruszania reszty pliku (mirrory/servery
-Nexusa, jeśli tam są, zostają nietknięte, patrz [[Fd-157-Jar-Signing]]).
+Nexusa, jeśli tam są, zostają nietknięte, patrz [[Fd-157-Maven-Signing]]).
 
 ## 4. Build
 
@@ -72,7 +72,7 @@ jar_maven_disable    # usuwa tylko profil jar-hw-signing, reszta settings.xml zo
 
 ## Zobacz też
 
-- [[Fd-157-Jar-Signing]] — pełna dokumentacja modułu.
+- [[Fd-157-Maven-Signing]] — pełna dokumentacja modułu.
 - [[Services-Functions]] — kontekst Nexusa w `~/.m2/settings.xml`.
 - [[Ex-Ssh-Sk-Signing]] / [[Ex-Gpg-Card-Signing]] — podpisywanie **commitów**, inny mechanizm.
 - [[Ex-Gpg-Sw-Signing]] — podpisywanie **artefaktów Mavena** (Maven

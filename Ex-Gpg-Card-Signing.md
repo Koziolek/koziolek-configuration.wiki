@@ -16,7 +16,7 @@ gpg_git_setup
 
 Czyta fingerprint slotu podpisu **z karty** (nie z repo — nic tu nie jest
 zaszyte na sztywno), pobiera klucz publiczny (URL z karty →
-`$GPG_PUBKEY_URL` → keyserver, patrz [[Fd-155-Gpg-Card]]), tworzy stuby,
+`$GPG_PUBKEY_URL` → keyserver, patrz [[Fd-155-Git-Signing]]), tworzy stuby,
 nadaje ultimate trust, ustawia `user.signingkey`/`commit.gpgsign`/
 `tag.gpgSign` w **stubie** `~/.gitconfig` (patrz [[Git-Config-Template]]).
 
@@ -53,6 +53,6 @@ gpg_git_disable
 
 ## Zobacz też
 
-- [[Fd-155-Gpg-Card]] — pełna dokumentacja modułu, wszystkie funkcje.
+- [[Fd-155-Git-Signing]] — pełna dokumentacja modułu, wszystkie funkcje.
 - [[Git-Config-Template]] — dlaczego ustawienia lądują w stubie, nie w szablonie.
 - [[Ex-Ssh-Sk-Signing]] — alternatywa dla kluczy bez apletu OpenPGP.

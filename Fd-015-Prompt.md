@@ -20,10 +20,10 @@ dopóki odpowiedź nie pasuje do `y|yes|n|no` (case-insensitive przez
 przez `$(...)`, np. `ars=$(are_you_sure 'n')`.
 
 Konsumenci: `git_init` (patrz [[Git-Functions]]) — potwierdzenie pustej
-nazwy projektu; `refresh_apt_gpg_keys` (patrz [[Fd-096-Apt-Gpg]]) —
+nazwy projektu; `refresh_apt_gpg_keys` (patrz [[Fd-096-Apt-Trust]]) —
 potwierdzenie importu klucza GPG przed zaufaniem mu.
 
 ## Zobacz też
 
 - [[Git-Functions]] — `git_init`, konsument `are_you_sure`.
-- [[Fd-096-Apt-Gpg]] — `refresh_apt_gpg_keys`, konsument `are_you_sure`.
+- [[Fd-096-Apt-Trust]] — `refresh_apt_gpg_keys`, konsument `are_you_sure`.

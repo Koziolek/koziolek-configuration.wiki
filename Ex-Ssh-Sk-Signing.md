@@ -69,6 +69,6 @@ ta ostatnio skonfigurowana.
 
 ## Zobacz też
 
-- [[Fd-156-Ssh-Sk-Signing]] — pełna dokumentacja modułu.
+- [[Fd-155-Git-Signing]] — pełna dokumentacja modułu.
 - [[Ex-Fido2-Fingerprint]] — PIN/biometria wymagana przed `ssh_sk_key_create`.
 - [[Ex-Gpg-Card-Signing]] — alternatywa dla kart z apletem OpenPGP.

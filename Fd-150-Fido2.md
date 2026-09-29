@@ -25,7 +25,7 @@ przechwyconym `$dev`, a wołająca funkcja pada po cichu (bo
 `log_error`/`log_message` piszą domyślnie na stdout, patrz
 [[Fd-010-Log]]). Ten sam problem "output funkcji przechwytywany przez
 `$(...)`, logi muszą iść na stderr" rozwiązuje analogicznie
-`_gpg_card_require` w [[Fd-155-Gpg-Card]] — tam bez menu wielu urządzeń
+`_gpg_card_require` w [[Fd-155-Git-Signing]] — tam bez menu wielu urządzeń
 (GPG operuje na jednej wpiętej karcie), ale z tą samą zasadą.
 
 ## Funkcje publiczne
@@ -61,5 +61,6 @@ od marki klucza.
 ## Zobacz też
 
 - [[Fd-010-Log]] — dlaczego `_fido2_resolve_device` musi przekierować logi na stderr.
-- [[Fd-155-Gpg-Card]] — ten sam wzorzec `_resolve_device`, ale dla karty OpenPGP.
-- [[Fd-156-Ssh-Sk-Signing]] — klucze FIDO2 **bez** apletu OpenPGP, do podpisywania commitów SSH.
+- [[Fd-155-Git-Signing]] — ten sam wzorzec `_resolve_device` (sekcja
+  GPG-karta), i klucze FIDO2 **bez** apletu OpenPGP do podpisywania
+  commitów SSH (sekcja SSH-sk).
