@@ -1,17 +1,22 @@
 # `bash/functions.d/157_function_maven_signing.sh`
 
-Podpisywanie **artefaktów Mavena** — dwa alternatywne backendy w jednym
-pliku, bo oba w końcu piszą do tego samego `~/.m2/settings.xml` przez te
-same helpery manipulacji XML-em (sekcja "`~/.m2/settings.xml` — wspólne
-helpery" niżej):
+Podpisywanie **artefaktów Mavena** — trzy alternatywne backendy w jednym
+pliku, bo wszystkie w końcu piszą do tego samego `~/.m2/settings.xml`
+przez te same helpery manipulacji XML-em (sekcja "`~/.m2/settings.xml` —
+wspólne helpery" niżej):
 
 - **JAR/PKCS11** (`jar_*`) — `jarsigner -storetype PKCS11` przez moduł
   OpenSC (`opensc-pkcs11.so`), eksponujący aplet **PIV** karty jako
   keystore JCA. Klucz prywatny nigdy nie opuszcza karty.
+- **JAR software** (`jar_sw_*`) — self-signed klucz w zwykłym keystore
+  JKS na dysku (`keytool`), dla maszyn bez apletu PIV. Weryfikacja
+  (`jar_verify`) identyczna niezależnie od backendu.
 - **GPG software** (`gpg_sw_*`/`gpg_maven_*`) — podpis PGP
   (`maven-gpg-plugin`, publikacja na Maven Central przez Sonatype
   Central), dla maszyn/kluczy bez apletu PIV/OpenPGP. Klucz prywatny leży
-  w zwykłym keyringu `~/.gnupg`, chroniony tylko passphrase.
+  w zwykłym keyringu `~/.gnupg`, chroniony tylko passphrase. Ten sam
+  klucz (`gpg_sw_generate`) reużywa też [[Fd-155-Git-Signing]]#GPG-software
+  do podpisu **commitów** — inny cel, ten sam klucz.
 
 Mechanizm niezależny od [[Fd-155-Git-Signing]] (ta dotyczy podpisywania
 **commitów**, nie artefaktów budu).
@@ -80,6 +85,36 @@ Profil `jar-hw-signing` ustawia property expressions czytane wprost przez
 `maven-jarsigner-plugin`: `jarsigner.keystore=NONE`,
 `jarsigner.storetype=PKCS11`, `jarsigner.providerClass=sun.security.pkcs11.SunPKCS11`,
 `jarsigner.providerArg=<pkcs11.cfg>`, `jarsigner.alias=<wykryty>`.
+
+## JAR software
+
+Dla maszyn bez apletu PIV — klucz self-signed w zwykłym pliku JKS zamiast
+na karcie.
+
+| Funkcja | Działanie |
+|---|---|
+| `jar_sw_generate ALIAS CN [dni_ważności]` | `keytool -genkeypair` (RSA 3072, self-signed), zapisuje keystore + `jar-sw.cfg` |
+| `jar_sw_sign PLIK.jar [alias]` | podpisz ręcznie, bez `-storepass`/`-keypass` w argv |
+| `jar_sw_maven_setup [alias] [keystore]` | upsert profilu `jar-sw-signing` w `~/.m2/settings.xml` |
+| `jar_sw_maven_disable` | usuń ten profil |
+
+```bash
+keytool -genkeypair -alias "$alias" -keyalg RSA -keysize 3072 \
+    -dname "CN=${cn}" -validity "$days" -keystore "$ks"
+```
+
+Hasło keystore/klucza **nigdy w argv** — `keytool`/`jarsigner` wywołane
+bez `-storepass`/`-keypass` pytają o nie interaktywnie, ten sam wzorzec co
+PIN PKCS11 wyżej. `jar_verify` (w sekcji JAR/PKCS11) weryfikuje podpis
+niezależnie od backendu — `jarsigner -verify` nie musi wiedzieć, jak
+podpis powstał, więc nie ma osobnej `jar_sw_verify`.
+
+Profil `jar-sw-signing` ustawia `jarsigner.keystore=<ks>`,
+`jarsigner.storetype=JKS`, `jarsigner.alias=<alias>` — inny profil niż
+`jar-hw-signing`/`gpg-sw-signing`, więc wszystkie trzy mogą współistnieć
+w jednym `~/.m2/settings.xml`.
+
+Zmienne: `JAR_SW_KEYSTORE` (override ścieżki do `jar-sw-keystore.jks`).
 
 ## GPG software (Maven Central)
 
@@ -151,8 +186,12 @@ czysty fingerprint.
 `gpg.keyname` to property expression, którą wprost czyta
 `maven-gpg-plugin` (`<keyname>${gpg.keyname}</keyname>` w konfiguracji
 pluginu, patrz przykład w `devtools-maven-extension/pom.xml`). Inny profil
-niż `jar-hw-signing`, więc **oba mogą współistnieć** w jednym
-`~/.m2/settings.xml`.
+niż `jar-hw-signing`/`jar-sw-signing`, więc **wszystkie mogą współistnieć**
+w jednym `~/.m2/settings.xml`.
+
+Klucz z `gpg_sw_generate` nadaje się też do podpisu **commitów** —
+[[Fd-155-Git-Signing]]#GPG-software (`gpg_sw_git_setup`) reużywa ten sam
+keyid, inny cel.
 
 ### Zmienne GPG software (pomijają interaktywne pytania `gpg_sw_setup`)
 
@@ -175,8 +214,9 @@ parsuje/przepisuje całego pliku** (np. `xml.etree.ElementTree` w Pythonie
 kasowałby komentarze przy reserializacji — realne ryzyko cichej utraty
 czyjejś konfiguracji). Zamiast tego: trzy warstwy czystej manipulacji
 tekstem (prywatne funkcje, testowane bezpośrednio, bez mocków), **wspólne
-dla obu backendów** tego pliku — `jar_maven_setup` (profil
-`jar-hw-signing`) i `gpg_maven_setup` (profil `gpg-sw-signing`):
+dla wszystkich trzech backendów** tego pliku — `jar_maven_setup` (profil
+`jar-hw-signing`), `jar_sw_maven_setup` (profil `jar-sw-signing`) i
+`gpg_maven_setup` (profil `gpg-sw-signing`):
 
 1. `_maven_settings_ensure_skeleton` — tworzy minimalny
    `<settings></settings>`, **tylko** jeśli pliku jeszcze nie ma / jest
@@ -191,9 +231,10 @@ dla obu backendów** tego pliku — `jar_maven_setup` (profil
    Idempotentne — powtórne wywołanie z tą samą treścią podmienia
    poprzedni blok, nie duplikuje go.
 
-`jar_maven_disable`/`gpg_maven_disable` usuwają tylko swój oznaczony blok
-(`_maven_settings_remove_marked_block`) — kontenery `<profiles>`/
-`<activeProfiles>` zostają, nawet puste, reszta pliku nietknięta.
+`jar_maven_disable`/`jar_sw_maven_disable`/`gpg_maven_disable` usuwają
+tylko swój oznaczony blok (`_maven_settings_remove_marked_block`) —
+kontenery `<profiles>`/`<activeProfiles>` zostają, nawet puste, reszta
+pliku nietknięta.
 
 > Nazwane `_maven_settings_*`, nie `_jar_*` (jak przed połączeniem 157 z
 > dawnym `158_function_gpg_sw_signing.sh`) — dawna nazwa sugerowała, że
@@ -205,23 +246,26 @@ dla obu backendów** tego pliku — `jar_maven_setup` (profil
 ## Zmienne
 
 `JAR_PKCS11_MODULE` (override ścieżki modułu), `JAR_PKCS11_ALIAS`
-(override auto-detekcji), `MAVEN_SETTINGS` (override `~/.m2/settings.xml`,
-wspólne dla obu backendów, głównie do testów).
+(override auto-detekcji), `JAR_SW_KEYSTORE` (override keystore JKS),
+`MAVEN_SETTINGS` (override `~/.m2/settings.xml`, wspólne dla wszystkich
+backendów, głównie do testów).
 
 ## Testy
 
-`test/unit/test_maven_signing.sh` (52 testy) —
+`test/unit/test_maven_signing.sh` (61 testów) —
 `pkcs11-tool`/`jarsigner`/`keytool`/`jar`/`gpg`/`curl` mockowane w PATH;
 blok manipulacji `~/.m2/settings.xml` testowany na **realnych plikach**,
 bez mocków (to czysta manipulacja tekstem) — zweryfikowane, że cudza
-zawartość (komentarze, mirrory Nexusa) nigdy nie jest ruszana, i że oba
-profile (`jar-hw-signing`, `gpg-sw-signing`) współistnieją bez
-nadpisywania się.
+zawartość (komentarze, mirrory Nexusa) nigdy nie jest ruszana, i że
+wszystkie trzy profile (`jar-hw-signing`, `jar-sw-signing`,
+`gpg-sw-signing`) współistnieją bez nadpisywania się.
 
 ## Zobacz też
 
 - [[Fd-155-Git-Signing]] — podpisywanie **commitów** (inny mechanizm,
-  inny cel); stąd wzorzec "PIN/passphrase nigdy w argv".
+  inny cel); stąd wzorzec "PIN/passphrase nigdy w argv", tu reużywany
+  klucz `gpg_sw_generate` do podpisu commitów softwarowym GPG.
 - [[Services-Functions]] — `~/.m2/settings.xml`/Nexus, kontekst dlaczego
   ten plik jest traktowany tak ostrożnie.
-- [[Ex-Jar-Maven-Signing]] / [[Ex-Gpg-Sw-Signing]] — przykłady end-to-end.
+- [[Ex-Jar-Maven-Signing]] / [[Ex-Jar-Sw-Signing]] / [[Ex-Gpg-Sw-Key-Create]]
+  / [[Ex-Gpg-Sw-Signing]] — przykłady end-to-end.

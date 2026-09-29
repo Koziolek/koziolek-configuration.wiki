@@ -96,7 +96,10 @@ nie API reference (to jest wyżej, w „Dokumentacja techniczna").
 - [[Ex-Fido2-Fingerprint]] — konfiguracja odcisku palca na kluczu sprzętowym.
 - [[Ex-Gpg-Card-Signing]] — podpisywanie commitów kluczem GPG z karty OpenPGP.
 - [[Ex-Ssh-Sk-Signing]] — podpisywanie commitów kluczem SSH z FIDO2 (bez OpenPGP).
+- [[Ex-Gpg-Sw-Key-Create]] — tworzenie i eksport softwarowego klucza GPG (bez karty).
+- [[Ex-Gpg-Sw-Git-Signing]] — podpisywanie commitów softwarowym kluczem GPG.
 - [[Ex-Jar-Maven-Signing]] — podpisywanie JAR-ów w buildzie Mavenem kluczem PIV.
+- [[Ex-Jar-Sw-Signing]] — podpisywanie JAR-ów softwarowym keystore JKS (bez karty).
 - [[Ex-Gpg-Sw-Signing]] — podpisywanie artefaktów Mavena (Maven Central) softwarowym kluczem PGP.
 - [[Ex-Git-Context-Switch]] — przełączanie tożsamości git (praca/prywatne) per-repo.
 - [[Ex-Gab-New-Plugin]] — dodanie nowego systemu budowania do `get_and_build`.

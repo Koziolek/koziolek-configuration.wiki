@@ -77,3 +77,6 @@ jar_maven_disable    # usuwa tylko profil jar-hw-signing, reszta settings.xml zo
 - [[Ex-Ssh-Sk-Signing]] / [[Ex-Gpg-Card-Signing]] — podpisywanie **commitów**, inny mechanizm.
 - [[Ex-Gpg-Sw-Signing]] — podpisywanie **artefaktów Mavena** (Maven
   Central) softwarowym kluczem PGP, gdy nie masz karty z apletem PIV.
+- [[Ex-Jar-Sw-Signing]] — podpisywanie **samego JAR-a** softwarowym
+  keystore JKS (bez PGP, bez Maven Central) — najbliższy odpowiednik tego
+  przykładu bez karty.

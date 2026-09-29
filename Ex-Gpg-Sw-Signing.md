@@ -83,8 +83,12 @@ gpg_maven_disable    # usuwa tylko profil gpg-sw-signing, reszta settings.xml zo
 
 ## Zobacz też
 
-- [[Fd-157-Maven-Signing]] / [[Ex-Jar-Maven-Signing]] — pełna dokumentacja
-  modułu, w tym podpis samego JAR-a przez PKCS11/PIV (inny backend, ten
-  sam plik).
+- [[Fd-157-Maven-Signing]] / [[Ex-Jar-Maven-Signing]] / [[Ex-Jar-Sw-Signing]]
+  — pełna dokumentacja modułu, w tym podpis samego JAR-a przez PKCS11/PIV
+  albo JKS software (inne backendy, ten sam plik).
+- [[Ex-Gpg-Sw-Key-Create]] — samo generowanie/eksport klucza software, bez
+  wiązania z Mavenem (ten przykład robi to jako krok 1-3 w jednym).
+- [[Ex-Gpg-Sw-Git-Signing]] — ten sam klucz software do podpisu
+  **commitów** zamiast/obok artefaktów Mavena.
 - [[Ex-Gpg-Card-Signing]] — jeśli karta ma aplet OpenPGP, klucz nigdy nie
   opuszcza karty.

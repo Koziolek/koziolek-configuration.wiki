@@ -1,8 +1,8 @@
 # `bash/functions.d/155_function_git_signing.sh`
 
-Podpisywanie **commitów git** — dwa alternatywne backendy w jednym pliku:
-ten sam cel, inny sprzęt. Wybór zależy wyłącznie od tego, czy klucz ma
-aplet OpenPGP:
+Podpisywanie **commitów git** — trzy alternatywne backendy w jednym
+pliku: ten sam cel, inny sprzęt (albo brak sprzętu). Wybór zależy od
+tego, jaki klucz masz:
 
 - **GPG-karta** (`gpg_card_*`/`gpg_git_*`) — klucz **prywatny** żyje
   wyłącznie na karcie (aplet OpenPGP card — YubiKey 5, Nitrokey 3/Pro,
@@ -10,13 +10,19 @@ aplet OpenPGP:
 - **SSH-sk** (`ssh_sk_*`) — klucz `ed25519-sk` **resident** na kluczu
   FIDO2 **bez** apletu OpenPGP (Thetis BioFP/BioFP+, Titan, Security Key
   NFC...).
+- **GPG software** (`gpg_sw_git_*`) — klucz PGP w zwykłym keyringu
+  `~/.gnupg`, gdy sprzęt nie obsługuje żadnej z metod wyżej. Klucz
+  prywatny leży na dysku, chroniony tylko passphrase.
 
-> `gpg_git_setup` i `ssh_sk_git_setup` **wzajemnie się nadpisują** (oba
-> ustawiają `gpg.format` w `~/.gitconfig`) — na maszynie aktywna jest
-> jedna metoda naraz, ta ostatnio skonfigurowana. Podpisywanie
-> **artefaktów Mavena** (JAR/PKCS11, GPG software) to inny cel — patrz
-> [[Fd-157-Maven-Signing]]. Zarządzanie samym kluczem FIDO2 (PIN,
-> biometria, sudo) — [[Fd-150-Fido2]].
+> `gpg_git_setup`, `ssh_sk_git_setup` i `gpg_sw_git_setup` **wzajemnie
+> się nadpisują** (wszystkie ustawiają `gpg.format`/`user.signingkey` w
+> `~/.gitconfig`) — na maszynie aktywna jest jedna metoda naraz, ta
+> ostatnio skonfigurowana. Podpisywanie **artefaktów Mavena** (JAR/PKCS11,
+> JAR software, GPG software) to inny cel — patrz [[Fd-157-Maven-Signing]]
+> (tam też żyje cykl życia klucza `gpg_sw_generate`/`gpg_sw_export` —
+> pierwotnie pomyślany pod Maven Central, tu tylko reużywany do
+> konfiguracji gita). Zarządzanie samym kluczem FIDO2 (PIN, biometria,
+> sudo) — [[Fd-150-Fido2]].
 
 ## GPG-karta
 
@@ -134,6 +140,43 @@ sesjach używały tego samego pliku.
 `fido2_set_pin` w [[Fd-150-Fido2]] i `-storepass` pominięte w
 [[Fd-157-Maven-Signing]].
 
+## GPG software
+
+Dla sprzętu bez apletu OpenPGP i bez FIDO2 — klucz generuje
+`gpg_sw_generate` w [[Fd-157-Maven-Signing]] (tam żyje cały cykl życia:
+generowanie, eksport na keyserver — pierwotnie pod Maven Central). Tutaj
+tylko konfiguracja gita, bez wymogu karty.
+
+| Funkcja | Działanie |
+|---|---|
+| `gpg_sw_git_setup [KEYID]` | konfiguruje git; bez argumentu bierze keyid z `gpg_sw_generate` (`~/.config/git-configuration-signing/gpg-sw.cfg`) |
+| `gpg_sw_git_disable` | wyłącza podpisywanie na tej maszynie |
+| `gpg_sw_test [KEYID]` | próbny podpis (`--clearsign`) — sprawdza że klucz jest w keyringu i passphrase działa |
+
+```bash
+git config --global user.signingkey "$keyid"
+git config --global gpg.format openpgp
+git config --global gpg.program "$(command -v gpg)"
+git config --global commit.gpgsign true
+git config --global tag.gpgSign true
+```
+
+Ten sam wzorzec konfiguracji co `gpg_git_setup` (sekcja GPG-karta), ale
+bez `!` po fingerprincie (nie ma potrzeby wskazywać "dokładnie tego
+podklucza" jak przy karcie — softwarowy keyring zwykle ma jeden klucz do
+podpisu) i bez wymogu `_gpg_card_require`.
+
+> Softwarowy klucz (w przeciwieństwie do karty/FIDO2) **nie przenosi się
+> sam** między maszynami — trzeba go wyeksportować/zaimportować ręcznie
+> (`gpg --export`/`--import`) albo wygenerować osobno na każdej maszynie.
+
+`_gpg_sw_default_keyid` (prywatna) czyta `KEYID=` z pliku configu —
+ścieżka zaszyta tu jako stała, **celowo** nie wołamy prywatnych helperów
+z [[Fd-157-Maven-Signing]] (157 ładuje się PO 155 alfabetycznie
+przez `source_directory()`, więc jego funkcje nie są jeszcze zdefiniowane,
+gdy 155 się ładuje — odwrotna kolejność niż przy `_maven_settings_*` w
+157, gdzie taka zależność jest bezpieczna).
+
 ## Zmienne
 
 `SSH_SK_KEY_FILE` (domyślnie `~/.ssh/id_ed25519_sk_git`),
@@ -144,18 +187,21 @@ z Homebrew, bo systemowy `ssh-keygen` Apple nie obsługuje kluczy `-sk`).
 
 ## Testy
 
-`test/unit/test_git_signing.sh` (35 testów) — mock
+`test/unit/test_git_signing.sh` (41 testów) — mock
 `gpg`/`gpgconf`/`ssh-keygen`/`gh` w PATH, fixture zbliżona do realnego
 `gpg --card-status --with-colons`, prawdziwy `git`/izolowany `HOME` do
 weryfikacji faktycznego zapisu configu. Dwa osobne harnessy uruchamiania
 (`_run_gpg`/`_run_ssh` — różne sygnatury, oba sourcują ten sam,
-połączony plik funkcji).
+połączony plik funkcji; sekcja GPG software testowana przez `_run_gpg`).
 
 ## Zobacz też
 
 - [[Fd-150-Fido2]] — analogiczny wzorzec stderr (`_fido2_resolve_device`),
   `fido2_set_pin` wymagany przed resident keys SSH-sk.
-- [[Fd-157-Maven-Signing]] — podpisywanie **artefaktów Mavena**, inny cel,
-  reużywa wzorca "PIN/passphrase nigdy w argv" stąd.
+- [[Fd-157-Maven-Signing]] — podpisywanie **artefaktów Mavena**, inny cel;
+  stąd `gpg_sw_generate`/`gpg_sw_export` (cykl życia klucza software) i
+  wzorzec "PIN/passphrase nigdy w argv".
 - [[Git-Config-Template]] — model stub + generated, dokąd trafia konfiguracja.
 - [[Bash-Exports]] — `GPG_TTY`.
+- [[Ex-Gpg-Sw-Key-Create]] / [[Ex-Gpg-Sw-Git-Signing]] — przykłady
+  end-to-end dla sekcji GPG software.

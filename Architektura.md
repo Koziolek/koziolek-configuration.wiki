@@ -129,40 +129,46 @@ lokalizację przez `${BASH_SOURCE[0]}`, nie `$PWD`, więc logi zawsze trafiają 
 Trzy pliki, pogrupowane wg **celu** (co podpisujesz), nie wg sprzętu —
 do 2026-09 był to klaster sześciu plików (`096`, `150`, `155`, `156`,
 `157`, `158`) pogrupowanych wg backendu (GPG-karta osobno od SSH-sk,
-JAR/PKCS11 osobno od GPG software), mimo że w obu przypadkach to dwa
+JAR/PKCS11 osobno od GPG software), mimo że w obu przypadkach to
 alternatywne sposoby osiągnięcia tego samego celu. `155` i `157` trzymają
-teraz po **dwa** backendy w jednym pliku, w osobnych sekcjach:
+dziś po **trzy** backendy w jednym pliku, w osobnych sekcjach — GPG
+software (klucz na dysku, bez sprzętu) doszedł jako trzecia opcja w obu
+plikach, gdy pierwsze dwie (sprzętowe) się nie dają:
 
 - **`150_function_fido2.sh`** — zarządzanie kluczem FIDO2/U2F samym w sobie
   (PIN, enrollment biometrii, wpisy `sudo` w `~/.config/Yubico/u2f_keys`).
   Wykrywanie przez `fido2-token -L` (libfido2), przenośne, dowolna marka.
   Niezależne od maszyny (klucz prywatny żyje wyłącznie na urządzeniu).
   Szczegóły: [[Fd-150-Fido2]].
-- **`155_function_git_signing.sh`** — podpisywanie **commitów git**, dwa
-  backendy zależne od tego, czy klucz ma aplet OpenPGP: **GPG-karta**
-  (fingerprint z `gpg --card-status --with-colons`, import klucza
-  publicznego, `git config --global` do **stuba** `~/.gitconfig`, nie do
-  `git_config.template`) i **SSH-sk** (klucz `ed25519-sk` **resident** na
-  urządzeniu FIDO2 bez apletu OpenPGP, np. Thetis BioFP+, odtwarzany na
-  nowej maszynie przez `ssh-keygen -K`). Oba niezależne od maszyny (klucz
-  prywatny tylko na karcie/urządzeniu); `gpg_git_setup`/`ssh_sk_git_setup`
-  wzajemnie się nadpisują (`gpg.format`), aktywna jedna metoda naraz.
-  Szczegóły: [[Fd-155-Git-Signing]].
+- **`155_function_git_signing.sh`** — podpisywanie **commitów git**, trzy
+  backendy: **GPG-karta** (fingerprint z `gpg --card-status --with-colons`,
+  import klucza publicznego, `git config --global` do **stuba**
+  `~/.gitconfig`, nie do `git_config.template`), **SSH-sk** (klucz
+  `ed25519-sk` **resident** na urządzeniu FIDO2 bez apletu OpenPGP, np.
+  Thetis BioFP+, odtwarzany na nowej maszynie przez `ssh-keygen -K`) i
+  **GPG software** (`gpg_sw_git_*` — klucz z `gpg_sw_generate` w `157`,
+  leży w zwykłym keyringu `~/.gnupg`, chroniony tylko passphrase; jedyny
+  backend tego pliku, gdzie klucz prywatny **nie** żyje na osobnym
+  urządzeniu). `gpg_git_setup`/`ssh_sk_git_setup`/`gpg_sw_git_setup`
+  wzajemnie się nadpisują (`gpg.format`/`user.signingkey`), aktywna jedna
+  metoda naraz. Szczegóły: [[Fd-155-Git-Signing]].
 - **`157_function_maven_signing.sh`** — podpisywanie **artefaktów Mavena**,
-  dwa backendy: **JAR/PKCS11** (`jarsigner -storetype PKCS11` przez moduł
+  trzy backendy: **JAR/PKCS11** (`jarsigner -storetype PKCS11` przez moduł
   OpenSC, wymaga **apletu PIV** karty — X.509 cert + klucz RSA/EC
   wygenerowany na karcie; klucze czysto FIDO2 **nie** obsłużą tego
-  mechanizmu) i **GPG software** (`maven-gpg-plugin`, publikacja na Maven
-  Central, klucz w zwykłym keyringu `~/.gnupg` — jedyny backend z tej
-  trójki, gdzie klucz prywatny **nie** żyje na osobnym urządzeniu, dla
-  maszyn/kluczy bez apletu PIV/OpenPGP). Oba backendy dzielą helpery
-  manipulacji `~/.m2/settings.xml` (`_maven_settings_*`) — idempotentny
-  insert oznaczonego bloku, różny profil (`jar-hw-signing` vs
-  `gpg-sw-signing`), bez parsowania/przepisywania całego pliku. Merge
-  dwóch dawnych plików (`157`+`158`) usunął ukrytą zależność
-  międzyplikową: dawny `158` polegał po cichu na tym, że `157` ładuje się
-  wcześniej alfabetycznie (`source_directory()`), żeby mieć dostęp do
-  tych helperów. Szczegóły: [[Fd-157-Maven-Signing]].
+  mechanizmu), **JAR software** (`jar_sw_*` — self-signed klucz w zwykłym
+  keystore JKS, `keytool`/`jarsigner` bez `-storepass`/`-keypass` w argv,
+  dla maszyn bez apletu PIV; `jar_verify` weryfikuje niezależnie od
+  backendu) i **GPG software** (`gpg_sw_*`/`gpg_maven_*` — `maven-gpg-plugin`,
+  publikacja na Maven Central, klucz w zwykłym keyringu `~/.gnupg`, ten
+  sam klucz co `gpg_sw_git_setup` w `155`). Wszystkie trzy backendy dzielą
+  helpery manipulacji `~/.m2/settings.xml` (`_maven_settings_*`) —
+  idempotentny insert oznaczonego bloku, różny profil (`jar-hw-signing` /
+  `jar-sw-signing` / `gpg-sw-signing`), bez parsowania/przepisywania
+  całego pliku. Merge dwóch dawnych plików (`157`+`158`) usunął ukrytą
+  zależność międzyplikową: dawny `158` polegał po cichu na tym, że `157`
+  ładuje się wcześniej alfabetycznie (`source_directory()`), żeby mieć
+  dostęp do tych helperów. Szczegóły: [[Fd-157-Maven-Signing]].
 
 **Dlaczego trzy pliki, nie sześć:** grupowanie wg celu (podpis commita
 vs podpis artefaktu Mavena) czytelniejsze niż wg backendu — kto szuka
