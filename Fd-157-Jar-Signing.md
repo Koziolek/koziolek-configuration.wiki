@@ -10,7 +10,9 @@ jako keystore JCA. Klucz prywatny nigdy nie opuszcza karty.
 > karcie — YubiKey 5, Nitrokey 3). Klucze czysto FIDO2 bez PIV (Thetis
 > BioFP+, Titan — te same z [[Fd-156-Ssh-Sk-Signing]]) **nie obsłużą**
 > JAR signing — FIDO2 to challenge-response, nie generyczny RSA/EC sign
-> oracle przez PKCS11.
+> oracle przez PKCS11. Bez PIV: do podpisywania **artefaktów Mavena**
+> (nie samego JAR-a przez `jarsigner`) zostaje softwarowy klucz PGP —
+> patrz [[Fd-158-Gpg-Sw-Signing]].
 
 ## Dwa poziomy setupu
 
@@ -28,8 +30,8 @@ jako keystore JCA. Klucz prywatny nigdy nie opuszcza karty.
 | `jar_pkcs11_setup` | znajdź moduł, zweryfikuj cert, zapisz `~/.config/git-configuration-signing/pkcs11.cfg` |
 | `jar_pkcs11_status` | sloty + certy/klucze widoczne przez PKCS11 (`pkcs11-tool -L -O`) |
 | `jar_pkcs11_test` | sign + verify na tymczasowym jarze — sanity check całego łańcucha |
-| `jar_sign PLIK.jar [alias]` | podpisz ręcznie (poza Mavenem), bez `-storepass` w argv |
-| `jar_verify PLIK.jar` | `jarsigner -verify -verbose -certs` |
+| `jar_sign [-l\|--list] [-k\|--key ALIAS] PLIK.jar [alias]` | podpisz ręcznie (poza Mavenem), bez `-storepass` w argv |
+| `jar_verify [-l\|--list] PLIK.jar` | `jarsigner -verify -verbose -certs` |
 | `jar_maven_setup` | upsert profilu `jar-hw-signing` w `~/.m2/settings.xml` |
 | `jar_maven_disable` | usuń ten profil (kontenery `<profiles>`/`<activeProfiles>` zostają) |
 
@@ -52,6 +54,16 @@ jarsigner -storetype PKCS11 -providerClass sun.security.pkcs11.SunPKCS11 \
 PIN wpisywany **interaktywnie** przez prompt providera — ten sam wzorzec
 co PIN FIDO2 ([[Fd-150-Fido2]]) i PIN kluczy SSH-sk
 ([[Fd-156-Ssh-Sk-Signing]]): nigdy w argumentach/historii powłoki.
+
+### `-l/--list` i `-k/--key` — wybór aliasu, gdy na karcie jest kilka certów
+
+`jar_sign -l` / `jar_verify -l` wylistowują wszystkie aliasy (label) certów
+widoczne na karcie (`_jar_pkcs11_list_aliases`) — w przeciwieństwie do
+`_jar_pkcs11_detect_alias` (używanej do auto-detekcji, gdy alias nie podano)
+nie błądzi przy więcej niż jednym certe, tylko pokazuje wszystkie. `jar_sign
+-k ALIAS`/`--key ALIAS` wskazuje jawnie, którego użyć — stary drugi argument
+pozycyjny (`jar_sign PLIK.jar ALIAS`) nadal działa dla kompatybilności
+wstecznej; `-k` ma pierwszeństwo, jeśli podane są oba.
 
 ## `jar_maven_setup` — bezpieczny insert do `~/.m2/settings.xml`
 
@@ -89,7 +101,7 @@ głównie do testów).
 
 ## Testy
 
-`test/unit/test_jar_signing.sh` (23 testy) — `pkcs11-tool`/`jarsigner`
+`test/unit/test_jar_signing.sh` (29 testów) — `pkcs11-tool`/`jarsigner`
 mockowane w PATH; blok manipulacji `~/.m2/settings.xml` testowany na
 **realnych plikach**, bez mocków (to czysta manipulacja tekstem) —
 zweryfikowane, że cudza zawartość (komentarze, mirrory Nexusa) nigdy nie
@@ -99,5 +111,9 @@ jest ruszana, także po wielokrotnym `jar_maven_setup`/`jar_maven_disable`.
 
 - [[Fd-155-Gpg-Card]] / [[Fd-156-Ssh-Sk-Signing]] — podpisywanie
   **commitów** (inny mechanizm, inny cel).
+- [[Fd-158-Gpg-Sw-Signing]] — podpisywanie **artefaktów Mavena**
+  (`maven-gpg-plugin`, Maven Central) softwarowym kluczem PGP, dla kluczy
+  bez apletu PIV/OpenPGP; reużywa helperów manipulacji `~/.m2/settings.xml`
+  zdefiniowanych tutaj.
 - [[Services-Functions]] — `~/.m2/settings.xml`/Nexus, kontekst dlaczego
   ten plik jest traktowany tak ostrożnie.

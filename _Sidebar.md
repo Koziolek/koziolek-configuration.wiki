@@ -35,6 +35,7 @@
   - [[Fd-155-Gpg-Card]]
   - [[Fd-156-Ssh-Sk-Signing]]
   - [[Fd-157-Jar-Signing]]
+  - [[Fd-158-Gpg-Sw-Signing]]
 - **services/**
   - [[Services-Functions]]
   - [[Nginx-Ssl-Setup]]
@@ -84,6 +85,7 @@
 - [[Ex-Gpg-Card-Signing]]
 - [[Ex-Ssh-Sk-Signing]]
 - [[Ex-Jar-Maven-Signing]]
+- [[Ex-Gpg-Sw-Signing]]
 - [[Ex-Git-Context-Switch]]
 - [[Ex-Gab-New-Plugin]]
 - [[Ex-Diagnostics]]

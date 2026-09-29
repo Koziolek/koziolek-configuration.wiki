@@ -45,6 +45,7 @@ hooki, konfiguracje usług. Ładowana z `~/.bashrc` przez `main.sh` tego repo.
 - [[Fd-155-Gpg-Card]] — podpisywanie commitów kluczem GPG z karty OpenPGP.
 - [[Fd-156-Ssh-Sk-Signing]] — podpisywanie commitów kluczem SSH z FIDO2 (bez OpenPGP).
 - [[Fd-157-Jar-Signing]] — podpisywanie plików JAR kluczem PKCS11 (aplet PIV) + integracja z Maven.
+- [[Fd-158-Gpg-Sw-Signing]] — podpisywanie artefaktów Mavena softwarowym kluczem PGP (Maven Central), gdy nie ma apletu PIV/OpenPGP.
 
 ## Dokumentacja techniczna — `services/`
 
@@ -98,6 +99,7 @@ nie API reference (to jest wyżej, w „Dokumentacja techniczna").
 - [[Ex-Gpg-Card-Signing]] — podpisywanie commitów kluczem GPG z karty OpenPGP.
 - [[Ex-Ssh-Sk-Signing]] — podpisywanie commitów kluczem SSH z FIDO2 (bez OpenPGP).
 - [[Ex-Jar-Maven-Signing]] — podpisywanie JAR-ów w buildzie Mavenem kluczem PIV.
+- [[Ex-Gpg-Sw-Signing]] — podpisywanie artefaktów Mavena (Maven Central) softwarowym kluczem PGP.
 - [[Ex-Git-Context-Switch]] — przełączanie tożsamości git (praca/prywatne) per-repo.
 - [[Ex-Gab-New-Plugin]] — dodanie nowego systemu budowania do `get_and_build`.
 - [[Ex-Diagnostics]] — `hwinfo`/`run_diagnostic`/`netconf_diag` — kiedy które.

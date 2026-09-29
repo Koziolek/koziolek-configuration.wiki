@@ -68,6 +68,7 @@ generalną, nie tylko konwencją nazewniczą.
 | `155_*` | podpisywanie commitów kluczem GPG z karty OpenPGP |
 | `156_*` | podpisywanie commitów kluczem SSH `ed25519-sk` (FIDO2 bez apletu OpenPGP) |
 | `157_*` | podpisywanie plików JAR kluczem sprzętowym przez PKCS11 (aplet PIV) |
+| `158_*` | podpisywanie artefaktów Mavena softwarowym kluczem PGP (Maven Central) |
 
 Numer niski = ładuje się wcześniej = to, na czym inne pliki mogą polegać
 (logowanie, kolory). Nowe funkcje dostają numer odpowiadający temu, w jakiej
@@ -125,10 +126,12 @@ w `bash_customs.sh`), z dowolnego katalogu roboczego — skrypt liczy swoją
 lokalizację przez `${BASH_SOURCE[0]}`, nie `$PWD`, więc logi zawsze trafiają do
 `fix-comp/logs`.
 
-### Podpisywanie sprzętowe: FIDO2, GPG-karta, SSH-sk, JAR/PKCS11 (`150`–`157`)
+### Podpisywanie sprzętowe/softwarowe: FIDO2, GPG-karta, SSH-sk, JAR/PKCS11, GPG-sw (`150`–`158`)
 
-Cztery moduły, każdy niezależny od maszyny (klucz prywatny żyje wyłącznie na
-urządzeniu, konfiguracja odtwarzalna na dowolnym hoście):
+Pięć modułów. Cztery pierwsze niezależne od maszyny (klucz prywatny żyje
+wyłącznie na urządzeniu, konfiguracja odtwarzalna na dowolnym hoście);
+piąty (`158`) to celowy wyjątek — softwarowy fallback na sytuacje, gdy
+sprzęt nie obsługuje żadnej z powyższych metod:
 
 - **`150_function_fido2.sh`** — zarządzanie kluczem FIDO2/U2F samym w sobie
   (PIN, enrollment biometrii, wpisy `sudo` w `~/.config/Yubico/u2f_keys`).
@@ -148,12 +151,24 @@ urządzeniu, konfiguracja odtwarzalna na dowolnym hoście):
   z `156` **nie** obsłużą tego mechanizmu. Integracja z Mavenem przez
   idempotentny insert oznaczonego bloku do `~/.m2/settings.xml`, bez
   parsowania/przepisywania całego pliku. Szczegóły: [[Fd-157-Jar-Signing]].
+- **`158_function_gpg_sw_signing.sh`** — podpisywanie **artefaktów Mavena**
+  (`maven-gpg-plugin`, publikacja na Maven Central) softwarowym kluczem
+  PGP, dla kluczy bez apletu PIV/OpenPGP (np. czysty FIDO2 — Thetis
+  BioFP+ z `156`/`157` **nie** obsłuży żadnej z metod `155`/`157`). Klucz
+  leży w zwykłym keyringu `~/.gnupg`, chroniony tylko passphrase — jedyny
+  moduł z tej piątki, gdzie klucz prywatny **nie** żyje na osobnym
+  urządzeniu. Reużywa wprost helperów manipulacji `~/.m2/settings.xml`
+  zdefiniowanych w `157` (inny oznaczony blok/profil — `gpg-sw-signing`
+  zamiast `jar-hw-signing`, więc oba współistnieją). Jedno polecenie na
+  cały proces: `gpg_sw_setup` (generuj → eksportuj na keyserver → dopnij
+  do Mavena). Szczegóły: [[Fd-158-Gpg-Sw-Signing]].
 
-**Dlaczego cztery osobne pliki, nie jeden:** każdy moduł zależy od innego
-sprzętu/apletu karty (FIDO2 vs OpenPGP vs PIV) i innego narzędzia CLI
-(`fido2-token` vs `gpg` vs `ssh-keygen` vs `jarsigner`/`pkcs11-tool`) — dają
-się włączać niezależnie, mockować niezależnie w testach, i nie każdy
-fizyczny klucz obsługuje wszystkie cztery na raz.
+**Dlaczego osobne pliki, nie jeden:** każdy moduł zależy od innego
+sprzętu/apletu karty (FIDO2 vs OpenPGP vs PIV) albo — w przypadku `158` —
+świadomie od żadnego, i innego narzędzia CLI (`fido2-token` vs `gpg` vs
+`ssh-keygen` vs `jarsigner`/`pkcs11-tool`) — dają się włączać niezależnie,
+mockować niezależnie w testach, i nie każdy fizyczny klucz obsługuje
+wszystkie metody na raz.
 
 ## Podsystem git (`git/`)
 

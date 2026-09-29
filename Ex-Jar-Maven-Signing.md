@@ -57,6 +57,13 @@ jar_sign target/moj-projekt.jar
 jar_verify target/moj-projekt.jar
 ```
 
+Kilka certów na karcie? Wylistuj aliasy i wskaż jawnie:
+
+```bash
+jar_sign --list                              # aliasy dostępne na karcie
+jar_sign --key MOJ_ALIAS target/moj-projekt.jar
+```
+
 ## Wyłączenie
 
 ```bash
@@ -68,3 +75,5 @@ jar_maven_disable    # usuwa tylko profil jar-hw-signing, reszta settings.xml zo
 - [[Fd-157-Jar-Signing]] — pełna dokumentacja modułu.
 - [[Services-Functions]] — kontekst Nexusa w `~/.m2/settings.xml`.
 - [[Ex-Ssh-Sk-Signing]] / [[Ex-Gpg-Card-Signing]] — podpisywanie **commitów**, inny mechanizm.
+- [[Ex-Gpg-Sw-Signing]] — podpisywanie **artefaktów Mavena** (Maven
+  Central) softwarowym kluczem PGP, gdy nie masz karty z apletem PIV.
