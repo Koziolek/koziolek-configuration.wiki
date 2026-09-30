@@ -94,6 +94,7 @@ nie API reference (to jest wyżej, w „Dokumentacja techniczna").
 - [[Ex-Git-Hooks-Setup]] — setup nowego projektu git z hookami z `git/hook/`.
 - [[Ex-Fido2-Sudo]] — klucz U2F/FIDO2 jako metoda logowania do `sudo`.
 - [[Ex-Fido2-Fingerprint]] — konfiguracja odcisku palca na kluczu sprzętowym.
+- [[Ex-Fido2-Browser-Webauthn]] — klucz FIDO2 w przeglądarce (WebAuthn): 1Password, snap confinement.
 - [[Ex-Gpg-Card-Signing]] — podpisywanie commitów kluczem GPG z karty OpenPGP.
 - [[Ex-Ssh-Sk-Signing]] — podpisywanie commitów kluczem SSH z FIDO2 (bez OpenPGP).
 - [[Ex-Gpg-Sw-Key-Create]] — tworzenie i eksport softwarowego klucza GPG (bez karty).

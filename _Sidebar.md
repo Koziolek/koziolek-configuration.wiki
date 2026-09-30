@@ -80,6 +80,7 @@
 - [[Ex-Git-Hooks-Setup]]
 - [[Ex-Fido2-Sudo]]
 - [[Ex-Fido2-Fingerprint]]
+- [[Ex-Fido2-Browser-Webauthn]]
 - [[Ex-Gpg-Card-Signing]]
 - [[Ex-Ssh-Sk-Signing]]
 - [[Ex-Gpg-Sw-Key-Create]]

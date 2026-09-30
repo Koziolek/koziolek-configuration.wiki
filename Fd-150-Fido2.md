@@ -64,3 +64,5 @@ od marki klucza.
 - [[Fd-155-Git-Signing]] — ten sam wzorzec `_resolve_device` (sekcja
   GPG-karta), i klucze FIDO2 **bez** apletu OpenPGP do podpisywania
   commitów SSH (sekcja SSH-sk).
+- [[Ex-Fido2-Browser-Webauthn]] — ten sam klucz jako WebAuthn/passkey w
+  przeglądarce (poza tym repo) — 1Password, snap confinement.
