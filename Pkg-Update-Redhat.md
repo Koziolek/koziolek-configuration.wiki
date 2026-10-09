@@ -12,6 +12,12 @@ Raport stanu + aktualizacja dla rodziny RedHat — mirror
 zastosowania; nagłówek pliku wprost to zaznacza jako świadome pominięcie,
 nie przeoczenie.
 
+## Claude Code
+
+`update_claude` (na końcu, po SDKMAN): `claude update`. Brak `claude` →
+tylko ostrzeżenie (instalacja należy do `initial_packages_*.sh`), błąd
+aktualizacji → ostrzeżenie, nie przerywa skryptu.
+
 ## Zobacz też
 
 - [[Pkg-Yum-Packages]] — lista pakietów.

@@ -42,6 +42,12 @@ Na końcu: podsumowanie pakietów niedostępnych w repozytoriach
 wypełniane przez `refresh_apt_gpg_keys`) — obie listy wymagają **ręcznej**
 interwencji, skrypt ich nie naprawia automatycznie.
 
+## Claude Code
+
+`update_claude` (na końcu, po SDKMAN): `claude update`. Brak `claude` →
+tylko ostrzeżenie (instalacja należy do `initial_packages_*.sh`), błąd
+aktualizacji → ostrzeżenie, nie przerywa skryptu.
+
 ## Zobacz też
 
 - [[Pkg-Gpg-Fix]] — `refresh_apt_gpg_keys`, wspólna z [[Pkg-Update-Vanilla]].

@@ -26,4 +26,5 @@ skonfigurowanego klucza SSH do GitHuba.
 
 - [[Pkg-Initial-Ubuntu]] / [[Pkg-Initial-Mac]] / [[Pkg-Initial-Vanilla]] /
   [[Pkg-Initial-Redhat]] — konsumenci.
+- [[Pkg-Link-Claude-Skills]] — ten sam wzorzec lokalnie-albo-z-GitHuba.
 - [[Install-Sh]] — też woła `prepare_workspace`, jako krok 5 dispatchera.

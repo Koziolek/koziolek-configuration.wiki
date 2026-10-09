@@ -14,6 +14,8 @@ install_rust_and_difft      # asdf plugin rust -> cargo install --locked difftas
 install_sdkman               # verify_and_run_script -> sdk i java/maven/mvnd
 install_apps                # Spotify (repo apt) + 1Password/Steam (.deb bezpośrednio)
 install_gh                   # repo apt GitHub CLI (klucz signed-by=)
+install_claude                # Claude Code (claude.ai/install.sh przez verify_and_run_script)
+link_claude_skills            # skille z klaudyna -> ~/.claude/skills (Pkg-Link-Claude-Skills)
 install_kubectl              # binarka z dl.k8s.io + weryfikacja sha256
 install_docker               # repo apt Docker + grupa docker + install_ctop
 prepare_bashrc                # nadpisuje ~/.bashrc szablonem z repo
@@ -24,8 +26,8 @@ maybe_restart                  # pyta o restart (grupa docker wymaga relogin/reb
 
 Skrypt musi działać zarówno po `git clone` (uruchomiony lokalnie), jak i
 przez `curl ... | bash` (gdzie `${BASH_SOURCE[0]}` jest puste — nie ma
-lokalnego pliku, do którego można się odnieść). Trzy zależne pliki
-(`apt_packages.sh`, `verify_and_run_script.sh`, `prepare_workspace.sh`)
+lokalnego pliku, do którego można się odnieść). Cztery zależne pliki
+(`apt_packages.sh`, `verify_and_run_script.sh`, `prepare_workspace.sh`, `link_claude_skills.sh`)
 sprawdzają, czy istnieją lokalnie względem `$SCRIPT_DIR`; jeśli nie —
 pobierają tę samą treść z `raw.githubusercontent.com` do pliku
 tymczasowego i sourcują stamtąd. Ten sam wzorzec powtórzony w
@@ -43,6 +45,13 @@ całego skryptu.
 `install_apps` (Spotify) przypina klucz GPG przez `signed-by=` do
 własnego pliku źródła, nie `trusted.gpg.d` — ten sam wzorzec co
 [[Fd-096-Apt-Trust]]/[[Pkg-Gpg-Fix]].
+
+## Claude Code i skille
+
+`install_claude` (po `install_gh`) instaluje Claude Code: `curl -fsSL https://claude.ai/install.sh | bash` przez `verify_and_run_script` (brak oficjalnej sumy → zawsze pyta o zgodę; odmowa = ostrzeżenie i `return 0`). Idempotentna
+(`command -v claude` / `$HOME/.local/bin/claude`). Zaraz po niej `link_claude_skills` ([[Pkg-Link-Claude-Skills]])
+linkuje skille z repo `klaudyna` do `~/.claude/skills`; brak dostępu do
+prywatnego repo to ostrzeżenie i pominięcie, nie błąd.
 
 ## Zobacz też
 

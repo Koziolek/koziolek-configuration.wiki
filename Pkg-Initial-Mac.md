@@ -15,6 +15,8 @@ install_asdf
 install_rust_and_difft
 install_sdkman
 install_gh
+install_claude           # brew install --cask claude-code
+link_claude_skills       # skille z klaudyna -> ~/.claude/skills
 install_docker           # ręczna zgoda: Docker Desktop przez brew cask albo link do pobrania
 prepare_bashrc
 ```
@@ -38,6 +40,13 @@ dopiero przy okazji listy pakietów).
   istnieje — macOS (inaczej niż Linux) domyślnie czyta `.bash_profile`,
   nie `.bashrc`, dla powłok logowania; wygenerowany `.bash_profile`
   po prostu sourcuje `.bashrc`.
+
+## Claude Code i skille
+
+`install_claude` (po `install_gh`) instaluje Claude Code: `brew install --cask claude-code`. Idempotentna
+(`command -v claude` / `brew list --cask claude-code`). Zaraz po niej `link_claude_skills` ([[Pkg-Link-Claude-Skills]])
+linkuje skille z repo `klaudyna` do `~/.claude/skills`; brak dostępu do
+prywatnego repo to ostrzeżenie i pominięcie, nie błąd.
 
 ## Zobacz też
 

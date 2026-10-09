@@ -80,10 +80,25 @@ roboczym (w `git/ignores`, więc nigdy nie trafia do repo). Prywatny helper
   nieinteraktywnym (`! -t 0`) bez zgody na auto-akceptację funkcja **odmawia
   działania** zamiast zgadywać.
 
+**Pre-check „brak zmian”.** Obie funkcje zaczynają od `git status
+--porcelain` (staged + unstaged + untracked, bo i tak idzie `git add .`).
+Brak zmian → `INFO: Brak zmian` i **zamiast błędu o pustym
+`commit-message.txt`** (ani dopisywania czegokolwiek do pliku) sprawdzane są
+niewypchnięte commity (`git rev-list --count @{u}..HEAD`; brak upstreamu =
+gałąź jeszcze niepushowana, więc też push):
+
+- są → zwykły `git push -u origin <gałąź>` — także w `git_bleeh`, **bez**
+  `--force-with-lease`, bo historii nie przepisywano,
+- nie ma → koniec z kodem 0.
+
+Są zmiany → działanie jak opisano wyżej. Helpery (niewyeksportowane):
+`__git_has_changes_or_push`, `__git_has_unpushed`.
+
 Po udanym `git ci` plik jest czyszczony do zera bajtów (`: > plik`).
 `git_bleeh` dodatkowo robi `git reset --soft HEAD~<liczba commitów
 gałęzi>` przed commitem — stąd "squash" całej gałęzi w jeden commit, potem
-`--force-with-lease` zamiast zwykłego push.
+`--force-with-lease` zamiast zwykłego push (przy braku zmian patrz pre-check
+wyżej).
 
 ### `git_armageddon`
 
@@ -112,6 +127,7 @@ stanu working tree, `git push --force`. Zabezpieczenia przed odpaleniem:
 
 ## Zobacz też
 
+- [[Fd-005-Messages]] — komunikaty `git.*` (całe `git_functions.sh` używa kluczy `messages.<LANG>.sh`).
 - [[Hub-Functions]] — `hub_amen`/`hub_merge_pr`, dosourcowane na końcu tego pliku.
 - [[Git-Aliases]] — pełna tabela `git <alias>` → `git fun <funkcja>`.
 - [[Git-Hook-Multihooks-Template]] — instalowane przez `git_init_multi_hooks`.

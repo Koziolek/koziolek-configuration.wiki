@@ -174,6 +174,11 @@ Dwie kategorie zmian:
      działania** (`log_warn` + `return 1`) zamiast próbować emulować
      nieistniejący mechanizm Linuksa. To świadoma decyzja: lepiej jawny,
      czytelny błąd niż cicha, błędna emulacja.
+3. **Zmienne dla `160_cron.sh`** ([[Fd-160-Cron]]): spool użytkowników w
+   `/usr/lib/cron/tabs` (`CRON_SPOOL_DIRS`), brak `/etc/cron.d` i skryptów
+   okresowych (`CRON_SYSTEM_DIRS`/`CRON_PERIODIC_DIRS` puste) oraz
+   `CRON_DAEMON_CHECK=0` — cron uruchamia launchd na żądanie, więc brak
+   procesu `cron` nie oznacza awarii.
 
 ## Testy
 

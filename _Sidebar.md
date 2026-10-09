@@ -17,6 +17,7 @@
   - [[Bash-Customs]]
 - **bash/functions.d/**
   - [[Fd-000-Startup]]
+  - [[Fd-005-Messages]]
   - [[Fd-010-Log]]
   - [[Fd-015-Prompt]]
   - [[Fd-020-Process]]
@@ -34,6 +35,7 @@
   - [[Fd-150-Fido2]]
   - [[Fd-155-Git-Signing]]
   - [[Fd-157-Maven-Signing]]
+  - [[Fd-160-Cron]]
 - **services/**
   - [[Services-Functions]]
   - [[Nginx-Ssl-Setup]]
@@ -59,6 +61,7 @@
   - [[Pkg-Brew-Packages]]
   - [[Pkg-Yum-Packages]]
   - [[Pkg-Prepare-Workspace]]
+  - [[Pkg-Link-Claude-Skills]]
   - [[Pkg-Verify-And-Run-Script]]
   - [[Pkg-Gpg-Fix]]
   - [[Pkg-Initial-Ubuntu]]
@@ -90,5 +93,6 @@
 - [[Ex-Gpg-Sw-Signing]]
 - [[Ex-Git-Context-Switch]]
 - [[Ex-Gab-New-Plugin]]
+- [[Ex-Cron]]
 - [[Ex-Diagnostics]]
 - [[Ex-Bootstrap-Machine]]

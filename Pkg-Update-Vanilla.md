@@ -26,6 +26,12 @@ Nagłówek pliku wylicza różnice względem [[Pkg-Update-Ubuntu]]:
   bez kandydata instalacji na Debian sid z ostrzeżeniem zamiast przerywać
   całą aktualizację (patrz #124).
 
+## Claude Code
+
+`update_claude` (na końcu, po SDKMAN): `claude update`. Brak `claude` →
+tylko ostrzeżenie (instalacja należy do `initial_packages_*.sh`), błąd
+aktualizacji → ostrzeżenie, nie przerywa skryptu.
+
 ## Zobacz też
 
 - [[Pkg-Initial-Vanilla]] — instalacja początkowa, ten sam guard subsystem/host.

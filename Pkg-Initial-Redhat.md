@@ -23,6 +23,13 @@ w [[Pkg-Initial-Ubuntu]].
 Zweryfikowane e2e na `rockylinux:9` (`test/e2e/test_initial_packages_redhat.sh`,
 patrz [[Test-Guide]]).
 
+## Claude Code i skille
+
+`install_claude` (po `install_gh`) instaluje Claude Code: `curl -fsSL https://claude.ai/install.sh | bash` przez `verify_and_run_script` (brak oficjalnej sumy → zawsze pyta o zgodę; odmowa = ostrzeżenie i `return 0`). Idempotentna
+(`command -v claude` / `$HOME/.local/bin/claude`). Zaraz po niej `link_claude_skills` ([[Pkg-Link-Claude-Skills]])
+linkuje skille z repo `klaudyna` do `~/.claude/skills`; brak dostępu do
+prywatnego repo to ostrzeżenie i pominięcie, nie błąd.
+
 ## Zobacz też
 
 - [[Pkg-Initial-Ubuntu]] — wersja referencyjna, ten plik jest jej mirrorem.

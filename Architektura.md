@@ -50,6 +50,7 @@ generalną, nie tylko konwencją nazewniczą.
 | Prefiks | Odpowiedzialność |
 |---|---|
 | `000_*` | uruchomienie/inicjalizacja (`resize_to_full` routuje przez `detect_display_env`) |
+| `005_*` | komunikaty wielojęzyczne (`messages_lang`/`messages_load`/`messages_ensure_loaded`, tablice z `bash/messages/` — [[Fd-005-Messages]]) |
 | `010_*` | logowanie (`log_info`, `log_error`, `log_warn`, `log_man`) |
 | `015_*` | prompt PS1 |
 | `020_*` | procesy |
@@ -67,10 +68,22 @@ generalną, nie tylko konwencją nazewniczą.
 | `150_*` | zarządzanie kluczami sprzętowymi FIDO2/U2F (`fido2_*`) |
 | `155_*` | podpisywanie commitów: GPG-karta (OpenPGP) + SSH-sk (FIDO2 bez OpenPGP), dwa backendy |
 | `157_*` | podpisywanie artefaktów Mavena: JAR/PKCS11 (aplet PIV) + GPG software (Maven Central), dwa backendy |
+| `160_*` | konfiguracja crontaba: `cron_list`/`cron_add`/`cron_remove`/`cron_edit` ([[Fd-160-Cron]]) |
 
 Numer niski = ładuje się wcześniej = to, na czym inne pliki mogą polegać
 (logowanie, kolory). Nowe funkcje dostają numer odpowiadający temu, w jakiej
 warstwie leżą, nie kolejności powstania.
+
+### Komunikaty (i18n)
+
+Teksty logów nie siedzą w kodzie: żyją w `bash/messages/messages.<LANG>.sh`
+(bazowy `pl`, nakładka `en`) jako pięć tablic asocjacyjnych, po jednej na
+poziom (`MSG_DEBUG`/`INFO`/`WARN`/`ERROR`/`MAN`), a `log_<poziom> klucz
+args…` składa z nich komunikat. Pierwszy argument niebędący kluczem to tekst
+dosłowny, więc stare wywołania działały bez zmian w trakcie migracji (dziś
+zmigrowane są wszystkie pliki z `log_*`). Język: `MESSAGES_LANG` > `LC_ALL` >
+`LC_MESSAGES` > `LANG`; ładowanie leniwe, bez kosztu przy starcie powłoki.
+Szczegóły: [[Fd-005-Messages]].
 
 ### Dlaczego funkcje trzymają wersję Linux, a nie rozgałęzienia `uname`
 

@@ -82,6 +82,15 @@ sprzętowego ([[Fd-155-Git-Signing]], [[Fd-157-Maven-Signing]]) i w
 [[Services-Functions]]
 (`test/unit/test_services_functions.sh`, mock `keytool`).
 
+## Język komunikatów w testach
+
+Komunikaty zależą od `MESSAGES_LANG`/`LANG` ([[Fd-005-Messages]]), więc testy
+asertujące polskie teksty ustawiają na górze `export MESSAGES_LANG=pl` —
+inaczej wynik zależałby od `LANG` maszyny (np. en_US na macOS). Testy
+mockujące `log_*` widzą „klucz argumenty” zamiast tekstu, a
+`test/unit/test_messages.sh` pilnuje kompletności i zgodności placeholderów
+`pl`/`en`.
+
 ## CI
 
 `.github/workflows/test.yml` — unit + integration na push/PR do `master`,

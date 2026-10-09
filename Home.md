@@ -27,6 +27,7 @@ hooki, konfiguracje usług. Ładowana z `~/.bashrc` przez `main.sh` tego repo.
 ## Dokumentacja techniczna — `bash/functions.d/`
 
 - [[Fd-000-Startup]] — `resize_to_full`/`run_tmux`/`print_logo`/`supports_colors` (nieeksportowane, tylko na czas ładowania `.bashrc`).
+- [[Fd-005-Messages]] — komunikaty wielojęzyczne: tablice `MSG_*` w `bash/messages/`, wybór języka.
 - [[Fd-010-Log]] — `log_info`/`log_warn`/`log_error`/`log_man`, `print_stack_trace`.
 - [[Fd-015-Prompt]] — `are_you_sure`/`yes_or_no` (interaktywne y/n).
 - [[Fd-020-Process]] — `make_me_sudo`/`unmake_me_sudo`, `exterminatus`, `who_use_port`, `reswap`.
@@ -44,6 +45,7 @@ hooki, konfiguracje usług. Ładowana z `~/.bashrc` przez `main.sh` tego repo.
 - [[Fd-150-Fido2]] — klucze FIDO2/U2F: PIN, biometria, rejestracja do sudo.
 - [[Fd-155-Git-Signing]] — podpisywanie commitów: GPG-karta (OpenPGP) + SSH-sk (FIDO2 bez OpenPGP), dwa backendy.
 - [[Fd-157-Maven-Signing]] — podpisywanie artefaktów Mavena: JAR/PKCS11 (aplet PIV) + GPG software (Maven Central), dwa backendy.
+- [[Fd-160-Cron]] — `cron_list`/`cron_add`/`cron_remove`/`cron_edit`/`cron_schedule`: konfiguracja crontaba (cudze zadania tylko do odczytu).
 
 ## Dokumentacja techniczna — `services/`
 
@@ -75,6 +77,7 @@ hooki, konfiguracje usług. Ładowana z `~/.bashrc` przez `main.sh` tego repo.
 
 - [[Pkg-Apt-Packages]] / [[Pkg-Brew-Packages]] / [[Pkg-Yum-Packages]] — wspólne listy pakietów.
 - [[Pkg-Prepare-Workspace]] — klon repo do `~/workspace/<projekt>`.
+- [[Pkg-Link-Claude-Skills]] — podlinkowanie skilli Claude Code z `klaudyna` do `~/.claude/skills`.
 - [[Pkg-Verify-And-Run-Script]] — weryfikacja sumą kontrolną przed uruchomieniem instalatora.
 - [[Pkg-Gpg-Fix]] — nieinteraktywna naprawa kluczy GPG apt.
 - [[Pkg-Initial-Ubuntu]] / [[Pkg-Initial-Mac]] / [[Pkg-Initial-Redhat]] / [[Pkg-Initial-Vanilla]] — instalacja początkowa per system.
@@ -104,5 +107,6 @@ nie API reference (to jest wyżej, w „Dokumentacja techniczna").
 - [[Ex-Gpg-Sw-Signing]] — podpisywanie artefaktów Mavena (Maven Central) softwarowym kluczem PGP.
 - [[Ex-Git-Context-Switch]] — przełączanie tożsamości git (praca/prywatne) per-repo.
 - [[Ex-Gab-New-Plugin]] — dodanie nowego systemu budowania do `get_and_build`.
+- [[Ex-Cron]] — zadania cron: `cron_add`, harmonogramy po polsku/angielsku, lista i usuwanie.
 - [[Ex-Diagnostics]] — `hwinfo`/`run_diagnostic`/`netconf_diag` — kiedy które.
 - [[Ex-Bootstrap-Machine]] — bootstrap nowej maszyny od zera (`install.sh`).

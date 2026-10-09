@@ -15,7 +15,26 @@ dostępny dla niemal wszystkich pozostałych modułów `functions.d/`.
 | `log_error MSG` | error | `$C_RED` + **`print_stack_trace`** |
 | `log_man MSG` | man (dokumentacja/pomoc, bez prefiksu poziomu) | brak koloru prefiksu |
 
-Wszystkie są cienkimi wrapperami na `log_message <poziom> "$@"`.
+Każda `log_<poziom>` składa gotowy komunikat i przekazuje go do
+`log_message <poziom> "$msg"`.
+
+### Klucze komunikatów (i18n)
+
+Pierwszy argument będący **kluczem własnej tablicy** poziomu
+(`MSG_INFO`/`MSG_WARN`/`MSG_ERROR`/`MSG_DEBUG`/`MSG_MAN`, `log_warn` →
+`MSG_WARN`) jest szablonem `printf`, a reszta argumentów to wartości
+placeholderów:
+
+```bash
+log_warn install_lib.no_access "$url"   # szablon z messages.<LANG>.sh
+log_info "dowolny dosłowny tekst"        # nie-klucz = tekst dosłowny, jak dotąd
+```
+
+Każda funkcja czyta wyłącznie swoją tablicę; `log_message` pozostaje
+niezmieniony (dostaje gotowy tekst i dokłada prefiks/kolor). Tablice,
+wybór języka i dodawanie komunikatów: [[Fd-005-Messages]]. Plik `010`
+doładowuje `005_function_messages.sh`, gdy jest sourcowany osobno (np. w
+testach), i nie używa zewnętrznych poleceń — działa przy pustym `PATH`.
 
 ### `log_message LEVEL MSG...`
 
@@ -49,6 +68,7 @@ używany przez `exterminatus`/`git_exterminatus` (patrz [[Fd-020-Process]],
 
 ## Zobacz też
 
+- [[Fd-005-Messages]] — tablice komunikatów `MSG_*` i wybór języka.
 - [[Bash-Colors]] — zmienne `$C_*` używane jako prefiksy kolorów.
 - [[Fd-150-Fido2]] / [[Fd-155-Git-Signing]] — przykłady funkcji, które muszą
   jawnie przekierować logi na stderr, żeby nie zanieczyścić przechwyconego

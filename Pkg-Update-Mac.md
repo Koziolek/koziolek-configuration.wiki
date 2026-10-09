@@ -16,6 +16,12 @@ brak sekcji kluczy GPG (`refresh_apt_gpg_keys`/[[Pkg-Gpg-Fix]] dotyczy
 tylko apt) — zamiast tego `refresh_brew_state` (`brew update`) jako
 jednorazowy krok przed właściwymi `update_*`.
 
+## Claude Code
+
+`update_claude` (na końcu, po SDKMAN): `claude update`. Brak `claude` →
+tylko ostrzeżenie (instalacja należy do `initial_packages_*.sh`), błąd
+aktualizacji → ostrzeżenie, nie przerywa skryptu.
+
 ## Zobacz też
 
 - [[Pkg-Brew-Packages]] — lista pakietów.

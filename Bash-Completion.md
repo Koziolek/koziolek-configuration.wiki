@@ -41,6 +41,12 @@ dopełniania gita (kilka możliwych ścieżek) i rejestruje
 - **`mvnd`**: analogicznie instaluje `sdk i mvnd` przy braku, dopełnianie z
   `$MVND_HOME/bin/mvnd-bash-completion.bash`.
 
+## `claude`
+
+Jeśli istnieje `$WORKSPACE_TOOLS/claude-bash-completion/claude-completion.bash`
+(repo klonowane przez [[Bash-Customs]]), plik jest sourcowany — dopełnianie
+podkomend i opcji CLI `claude`. Test: `test/unit/test_claude_completion.sh`.
+
 ## Zobacz też
 
 - [[Bash-Aliases]] — alias `g` na `git`/`hub`, konsument `_git_lazy`.
