@@ -22,6 +22,8 @@ Nagłówek pliku wylicza różnice względem [[Pkg-Update-Ubuntu]]:
   subsystem `apx` potrafi odziedziczyć je z hosta/podmana, przez co
   SDKMAN/curl próbują łączyć się przez proxy, którego subsystem faktycznie
   nie ma (patrz #125, ta sama poprawka co w [[Pkg-Initial-Vanilla]]).
+- **`update_claude`** — ostatni krok, po `update_sdkman`: `claude update`, identycznie jak w
+  [[Pkg-Update-Ubuntu]] (patrz sekcja „Claude Code” niżej).
 - **`safe_apt_install`** — jak w [[Pkg-Initial-Vanilla]]: pomija pakiety
   bez kandydata instalacji na Debian sid z ostrzeżeniem zamiast przerywać
   całą aktualizację (patrz #124).

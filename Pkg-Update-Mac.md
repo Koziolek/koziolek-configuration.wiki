@@ -7,7 +7,7 @@ Homebrew.
 ```bash
 check_brew_packages / check_gh / check_docker / check_asdf / check_difft / check_sdkman
 refresh_brew_state          # brew update, jednorazowo przed fazą aktualizacji
-update_brew_packages / update_gh / update_docker / update_asdf / update_difft / update_sdkman
+update_brew_packages / update_gh / update_docker / update_asdf / update_difft / update_sdkman / update_claude
 ```
 
 Różnice względem [[Pkg-Update-Ubuntu]]: brak `check_kubectl`/

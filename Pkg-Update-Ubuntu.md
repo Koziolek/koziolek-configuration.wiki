@@ -31,6 +31,7 @@ update_kubectl
 update_asdf             # ten sam algorytm co bash/functions.d/030.../update_asdf
 update_difft             # reinstall: cargo install --locked difftastic
 update_sdkman             # sdk upgrade java/maven/mvnd
+update_claude             # claude update (brak claude = tylko ostrzeżenie)
 ```
 
 Klucze GPG naprawiane **przed** `update_apt_packages` — błędy `NO_PUBKEY`
@@ -44,7 +45,7 @@ interwencji, skrypt ich nie naprawia automatycznie.
 
 ## Claude Code
 
-`update_claude` (na końcu, po SDKMAN): `claude update`. Brak `claude` →
+`update_claude` (ostatni krok fazy 2, po SDKMAN): `claude update`. Brak `claude` →
 tylko ostrzeżenie (instalacja należy do `initial_packages_*.sh`), błąd
 aktualizacji → ostrzeżenie, nie przerywa skryptu.
 

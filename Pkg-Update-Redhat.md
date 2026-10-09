@@ -4,7 +4,7 @@ Raport stanu + aktualizacja dla rodziny RedHat — mirror
 [[Pkg-Update-Ubuntu]] (`yum` zamiast `apt`), z tą samą dwufazową strukturą
 `check_*`/`update_*` (`check_yum_packages`, `check_gh`, `check_docker`,
 `check_kubectl`, `check_asdf`, `check_difft`, `check_sdkman` → odpowiednie
-`update_*`).
+`update_*`, na końcu dodatkowo `update_claude` — bez kroku `check_*`).
 
 **Sekcja "Klucze GPG" pominięta** (brak odpowiednika
 `refresh_apt_gpg_keys`/[[Pkg-Gpg-Fix]]) — model podpisywania pakietów
