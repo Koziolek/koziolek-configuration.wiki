@@ -62,14 +62,7 @@ wszystkich projektów), `diff.external = difft` — difftastic zamiast
 domyślnego `diff` (instalowany przez `cargo install --locked difftastic`,
 patrz [[Architektura]]).
 
-## Migracja ze starego modelu
-
-Repo w wersji sprzed tego modelu regenerowało **cały** `~/.gitconfig`
-bezpośrednio z szablonu przy każdym starcie — każda ręczna zmiana ginęła
-przy następnym starcie powłoki. Migracja: [[Git-Migrate-Gitconfig]].
-
 ## Zobacz też
 
-- [[Git-Migrate-Gitconfig]] — jednorazowa migracja ze starego modelu.
 - [[Git-Aliases]] — plik dołączany przez `[include]` na górze tego szablonu.
 - [[Architektura]] — gdzie w kolejności ładowania mieści się `git/main.sh`.

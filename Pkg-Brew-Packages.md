@@ -1,4 +1,4 @@
-# `packages/brew_packages.sh`
+# `packages/mac/brew_packages.sh`
 
 Wspólna lista pakietów Homebrew — sourcowana przez [[Pkg-Initial-Mac]] i
 [[Pkg-Update-Mac]]. Analogiczna struktura do [[Pkg-Apt-Packages]], ale bez

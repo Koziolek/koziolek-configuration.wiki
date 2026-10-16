@@ -131,7 +131,7 @@ Celowo. Wszystko, czego Ubuntu potrzebuje, dziedziczy z `linux.sh` i
   tego.
 
 Dwie dalsze specyficzne dla Vanilli poprawki żyją nie w `vanilla.sh`, tylko
-w `packages/initial_packages_vanilla.sh`/`update_packages_vanilla.sh` (baza
+w `packages/vanilla/install.sh`/`update.sh` (baza
 = Debian sid, więc apt tam ma inny zestaw kandydatów pakietów niż na
 Ubuntu, a subsystem `apx` potrafi dziedziczyć proxy z hosta/podmana):
 

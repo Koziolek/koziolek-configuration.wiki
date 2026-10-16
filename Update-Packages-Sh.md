@@ -1,7 +1,7 @@
 # `update_packages.sh`
 
 Dispatcher analogiczny do [[Initial-Packages-Sh]], tylko dla
-`packages/update_packages_<system>.sh` zamiast `initial_packages_`:
+`packages/<system>/update.sh` zamiast `packages/<system>/install.sh`:
 
 ```bash
 ./update_packages.sh
@@ -15,5 +15,5 @@ skryptu), `exec bash target`, zmienna `PACKAGES_DISPATCH_DRY_RUN`.
 ## Zobacz też
 
 - [[Initial-Packages-Sh]] — bliźniaczy dispatcher, instalacja zamiast aktualizacji.
-- [[Install-Sh]] — wariant dla świeżej maszyny bez klonu.
+- [[Install-Sh]] — bootstrap dla świeżej maszyny (klon + `initial_packages.sh`).
 - [[Konteksty]] — źródło prawdy mapowania kontekst → sufiks.

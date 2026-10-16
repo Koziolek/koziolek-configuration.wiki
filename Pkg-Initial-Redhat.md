@@ -1,4 +1,4 @@
-# `packages/initial_packages_redhat.sh`
+# `packages/redhat/install.sh`
 
 Instalacja początkowa dla rodziny RedHat (RHEL, CentOS, Fedora, Rocky,
 Alma) — **mirror** [[Pkg-Initial-Ubuntu]], menedżer pakietów: yum.
@@ -16,9 +16,12 @@ Nagłówek pliku wprost wylicza różnice względem wersji Ubuntu:
   bez zmian** — te są OS-agnostyczne (curl + binarki/tarball, nie
   menedżer pakietów systemowych).
 
-Ten sam wzorzec "lokalnie-albo-z-GitHuba" dla zależnych plików
-(`yum_packages.sh`, `verify_and_run_script.sh`, `prepare_workspace.sh`) co
-w [[Pkg-Initial-Ubuntu]].
+Biblioteki sourcowane z klona jak w [[Pkg-Initial-Ubuntu]]: własny
+`yum_packages.sh` z katalogu `redhat/` (`$SCRIPT_DIR`), reszta z
+`commons/` (`$COMMONS_DIR`).
+
+`install_calibre` i `install_git_bug` ([[Pkg-Git-Bug]]) — po `install_claude`,
+jak na Ubuntu.
 
 Zweryfikowane e2e na `rockylinux:9` (`test/e2e/test_initial_packages_redhat.sh`,
 patrz [[Test-Guide]]).

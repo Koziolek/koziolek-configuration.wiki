@@ -1,4 +1,4 @@
-# `packages/initial_packages_mac.sh`
+# `packages/mac/install.sh`
 
 Instalacja początkowa dla macOS. Struktura analogiczna do
 [[Pkg-Initial-Ubuntu]] (raport + instalacja pakietów + narzędzia
@@ -16,6 +16,7 @@ install_rust_and_difft
 install_sdkman
 install_gh
 install_claude           # brew install --cask claude-code
+install_calibre          # brew install --cask calibre
 link_claude_skills       # skille z klaudyna -> ~/.claude/skills
 install_docker           # ręczna zgoda: Docker Desktop przez brew cask albo link do pobrania
 prepare_bashrc
@@ -24,7 +25,7 @@ prepare_bashrc
 **Homebrew instalowany jako pierwszy krok**, przed nawet `minimal_tools` —
 bo `install_homebrew` sama woła `verify_and_run_script`
 ([[Pkg-Verify-And-Run-Script]]), która potrzebuje `$SCRIPT_DIR` policzonego
-wcześniej niż w pozostałych trzech `initial_packages_*.sh` (tam liczony
+wcześniej niż w pozostałych trzech `*/install.sh` (tam liczony
 dopiero przy okazji listy pakietów).
 
 ## Różnice względem Ubuntu
@@ -33,6 +34,8 @@ dopiero przy okazji listy pakietów).
   Docker Desktop na macOS to duża aplikacja GUI (`brew install --cask
   docker`), nie demon systemowy jak na Linuksie; skrypt podaje też link do
   ręcznego pobrania jako alternatywę.
+- **Brak `install_git_bug`** — `git-bug` jest w `brew_packages.sh`
+  ([[Pkg-Brew-Packages]]), instaluje go pętla pakietów.
 - **Brak `install_kubectl`/`install_apps`** (Spotify/1Password/Steam) —
   na macOS te aplikacje instaluje się przez `brew install --cask`
   bezpośrednio, poza scope tego skryptu.

@@ -12,7 +12,7 @@ curl -fsSL https://raw.githubusercontent.com/Koziolek/koziolek-configuration/mas
 
 ## macOS
 
-Ta sama komenda co wyżej — [[Install-Sh]] sam wykrywa `darwin` i
+Ta sama komenda co wyżej — dispatcher wykrywa `darwin` i
 uruchamia [[Pkg-Initial-Mac]] (instaluje Homebrew jako pierwszy krok,
 jeśli brak).
 
@@ -26,18 +26,20 @@ vso shell            # albo:  apx enter
 curl -fsSL https://raw.githubusercontent.com/Koziolek/koziolek-configuration/master/install.sh | bash
 ```
 
-Na immutable hoście [[Install-Sh]] **odmawia** działania z czytelnym
+Na immutable hoście dispatcher ([[Initial-Packages-Sh]]) **odmawia** działania z czytelnym
 komunikatem, zamiast próbować i wywalić się w środku instalacji pakietów.
 
 ## Co się dzieje pod spodem
 
-1. [[Install-Sh]] wykrywa system (`bash/contexts/detect.sh`,
-   [[Konteksty]]), rozróżnia host/subsystem dla Vanilli.
-2. Klonuje repo do `~/workspace/koziolek-configuration` + symlink
-   `~/.koziolek-configuration` ([[Pkg-Prepare-Workspace]]).
-3. Uruchamia właściwy `packages/initial_packages_<system>.sh` — instaluje
+1. [[Install-Sh]] instaluje `git` (jeśli brak) i klonuje repo do
+   `~/workspace/koziolek-configuration` + symlink `~/.koziolek-configuration`.
+2. Uruchamia `initial_packages.sh` z klona ([[Initial-Packages-Sh]]) — ten
+   wykrywa system (`bash/contexts/detect.sh`, [[Konteksty]]) i rozróżnia
+   host/subsystem dla Vanilli.
+3. Dispatcher woła właściwy `packages/<system>/install.sh` — instaluje
    pakiety systemowe, `asdf`, `difftastic`, SDKMAN (Java/Maven/`mvnd`),
-   `gh`, Docker/Podman, nadpisuje `~/.bashrc` szablonem z repo.
+   `gh`, Docker/Podman, Claude Code, calibre, `git-bug`, nadpisuje `~/.bashrc`
+   szablonem z repo.
 
 ## Inna gałąź niż `master`
 
@@ -54,8 +56,9 @@ cd ~/.koziolek-configuration
 ./update_packages.sh     # aktualizacja już zainstalowanego systemu
 ```
 
-[[Initial-Packages-Sh]]/[[Update-Packages-Sh]] robią ten sam dispatch co
-[[Install-Sh]], ale lokalnie, bez sieci przy samym wykrywaniu systemu.
+[[Install-Sh]] po klonie woła właśnie [[Initial-Packages-Sh]]; ręcznie możesz
+uruchomić go (albo [[Update-Packages-Sh]]) bez ponownego pobierania
+`install.sh`.
 
 ## Po instalacji
 
@@ -70,7 +73,7 @@ bootstrapu.
 
 ## Zobacz też
 
-- [[Install-Sh]] — pełny opis dispatchera.
+- [[Install-Sh]] — bootstrap (klon repo + start dispatchera).
 - [[Pkg-Initial-Ubuntu]] / [[Pkg-Initial-Mac]] / [[Pkg-Initial-Redhat]] /
   [[Pkg-Initial-Vanilla]] — co dokładnie instaluje każdy wariant.
 - [[Konteksty]] — wykrywanie systemu.

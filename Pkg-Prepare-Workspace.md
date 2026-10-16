@@ -1,10 +1,10 @@
-# `packages/prepare_workspace.sh`
+# `packages/commons/prepare_workspace.sh`
 
 Jedna funkcja: `prepare_workspace` — klonuje repo konfiguracji do
 `~/workspace/<projekt>` i podpina symlink `~/.<projekt>`. Wspólna dla
-`install.sh` i trzech `initial_packages_{ubuntu,mac,vanilla}.sh`
-(`initial_packages_redhat.sh` też ją sourcuje — patrz [[Pkg-Initial-Redhat]]).
-Sourcowana (funkcja, nie wykonywana bezpośrednio).
+czterech `packages/{ubuntu,mac,vanilla,redhat}/install.sh`. Sourcowana
+(funkcja, nie wykonywana bezpośrednio). Root-owy `install.sh` ma własny,
+minimalny klon inline (patrz [[Install-Sh]]) — nie sourcuje tego pliku.
 
 ```bash
 prepare_workspace
@@ -26,5 +26,4 @@ skonfigurowanego klucza SSH do GitHuba.
 
 - [[Pkg-Initial-Ubuntu]] / [[Pkg-Initial-Mac]] / [[Pkg-Initial-Vanilla]] /
   [[Pkg-Initial-Redhat]] — konsumenci.
-- [[Pkg-Link-Claude-Skills]] — ten sam wzorzec lokalnie-albo-z-GitHuba.
-- [[Install-Sh]] — też woła `prepare_workspace`, jako krok 5 dispatchera.
+- [[Install-Sh]] — własny, minimalny klon inline (to samo, bez `pull`).

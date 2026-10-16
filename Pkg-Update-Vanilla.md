@@ -1,4 +1,4 @@
-# `packages/update_packages_vanilla.sh`
+# `packages/vanilla/update.sh`
 
 Aktualizacja dla Vanilla OS 2 — leci **wewnątrz subsystemu `apx`**, tak
 samo jak [[Pkg-Initial-Vanilla]] (`vso shell` / `apx enter` przed
@@ -8,6 +8,9 @@ Nagłówek pliku wylicza różnice względem [[Pkg-Update-Ubuntu]]:
 
 - **`podman` + `podman-compose`** zamiast Dockera (`check_podman`/
   `update_podman_compose`).
+- **`full-upgrade`** zamiast `install --only-upgrade <lista>` (sid jest
+  rolling), zawsze poprzedzony `fix_sysusers_version_skew`
+  (`packages/vanilla/sysusers_fix.sh`, patrz [[Pkg-Initial-Vanilla]]).
 - **`cleanup_stale_sources`** — usuwa martwe źródła apt (np. `docker.list`
   z suite `orchid`, który zwraca 404), **tylko jeśli** Docker i tak nie
   jest zainstalowany (bo Vanilla używa podmana — nikt nie potrzebuje
@@ -24,6 +27,9 @@ Nagłówek pliku wylicza różnice względem [[Pkg-Update-Ubuntu]]:
   nie ma (patrz #125, ta sama poprawka co w [[Pkg-Initial-Vanilla]]).
 - **`update_claude`** — ostatni krok, po `update_sdkman`: `claude update`, identycznie jak w
   [[Pkg-Update-Ubuntu]] (patrz sekcja „Claude Code” niżej).
+- **`update_calibre`, `update_git_bug`** ([[Pkg-Git-Bug]]) — ostatnie kroki,
+  jak w [[Pkg-Update-Ubuntu]]; `repair_broken_dkms_packages`
+  ([[Pkg-Dkms-Fix]]) przed i po aktualizacji pakietów apt.
 - **`safe_apt_install`** — jak w [[Pkg-Initial-Vanilla]]: pomija pakiety
   bez kandydata instalacji na Debian sid z ostrzeżeniem zamiast przerywać
   całą aktualizację (patrz #124).
@@ -31,7 +37,7 @@ Nagłówek pliku wylicza różnice względem [[Pkg-Update-Ubuntu]]:
 ## Claude Code
 
 `update_claude` (na końcu, po SDKMAN): `claude update`. Brak `claude` →
-tylko ostrzeżenie (instalacja należy do `initial_packages_*.sh`), błąd
+tylko ostrzeżenie (instalacja należy do `*/install.sh`), błąd
 aktualizacji → ostrzeżenie, nie przerywa skryptu.
 
 ## Zobacz też

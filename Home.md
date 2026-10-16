@@ -65,7 +65,6 @@ hooki, konfiguracje usług. Ładowana z `~/.bashrc` przez `main.sh` tego repo.
 - [[Git-Hook-No-Main-Commit]] / [[Git-Hook-No-Dev-Commit]] — blokada commitów na wybraną gałąź.
 - [[Git-Hook-Add-Branch-To-Commit-Msg]] — dopisanie nazwy gałęzi do wiadomości commita.
 - [[Git-Config-Template]] — model stub + generated dla `~/.gitconfig`.
-- [[Git-Migrate-Gitconfig]] — migracja ze starego modelu.
 
 ## Dokumentacja techniczna — `tmux/`
 
@@ -80,6 +79,9 @@ hooki, konfiguracje usług. Ładowana z `~/.bashrc` przez `main.sh` tego repo.
 - [[Pkg-Link-Claude-Skills]] — podlinkowanie skilli Claude Code z `klaudyna` do `~/.claude/skills`.
 - [[Pkg-Verify-And-Run-Script]] — weryfikacja sumą kontrolną przed uruchomieniem instalatora.
 - [[Pkg-Gpg-Fix]] — nieinteraktywna naprawa kluczy GPG apt.
+- [[Pkg-Fixes-Runner]] — rejestr napraw `fixes.d` + runner `run_fixes` (#144).
+- [[Pkg-Dkms-Fix]] — naprawa pakietów `*-dkms` (pierwszy fix w rejestrze).
+- [[Pkg-Git-Bug]] — instalacja/aktualizacja `git-bug` bez sudo.
 - [[Pkg-Initial-Ubuntu]] / [[Pkg-Initial-Mac]] / [[Pkg-Initial-Redhat]] / [[Pkg-Initial-Vanilla]] — instalacja początkowa per system.
 - [[Pkg-Update-Ubuntu]] / [[Pkg-Update-Mac]] / [[Pkg-Update-Redhat]] / [[Pkg-Update-Vanilla]] — aktualizacja per system.
 - [[Install-Sh]] — bootstrap dla świeżej maszyny (`curl | bash`).

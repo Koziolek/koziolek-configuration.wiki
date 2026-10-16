@@ -1,4 +1,4 @@
-# `packages/yum_packages.sh`
+# `packages/redhat/yum_packages.sh`
 
 Wspólna lista pakietów yum — mirror [[Pkg-Apt-Packages]] (te same nazwy
 tablic, nazwy pakietów przemapowane na Fedora/RHEL/CentOS/Rocky/Alma).
@@ -22,7 +22,7 @@ RHEL/CentOS — obsługuje to `install_initial_packages` w
 brakujące pakiety pomijane przez `safe_yum_install`, nie przerywają
 instalacji).
 
-Zweryfikowane e2e na `rockylinux:9` (`test/e2e/test_initial_packages_redhat.sh`)
+Zweryfikowane e2e na `rockylinux:9` (`test/e2e/test_initial_packages_redhat.sh` (plik testu zachował starą nazwę))
 — `hub` i `gnome-boxes` pozostają niedostępne bez repo CodeReady Builder
 (CRB), poza samym EPEL; `safe_yum_install` pomija je z ostrzeżeniem.
 

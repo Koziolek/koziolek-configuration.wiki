@@ -226,37 +226,52 @@ jest gotowa, zamiast wpisywać cały opis w jednej linii terminala.
 
 ## Bootstrap pakietów
 
-Osobny skrypt instalacyjny na system w `packages/`, wspólne listy pakietów
-per menedżer (`apt_packages.sh`, `brew_packages.sh`, `yum_packages.sh`).
+Osobny katalog na system w `packages/` — `ubuntu/`, `vanilla/`, `redhat/`,
+`mac/`, każdy z `install.sh` i `update.sh` — plus `packages/commons/` na rzeczy
+współdzielone. Zasada: plik używany przez jeden system leży w jego katalogu
+(`redhat/yum_packages.sh`, `mac/brew_packages.sh`, `vanilla/sysusers_fix.sh`),
+używany przez więcej niż jeden — w `commons/` (`apt_packages.sh`,
+`prepare_workspace.sh`, `verify_and_run_script.sh`, `link_claude_skills.sh`,
+`git_bug.sh`, fixy). Fix dotyczący jednego systemu idzie do katalogu tego
+systemu, współdzielony do `commons/`.
 
 | System | Instalacja | Aktualizacja | Menedżer |
 |---|---|---|---|
-| Ubuntu / Debian | `initial_packages_ubuntu.sh` | `update_packages_ubuntu.sh` | apt + Docker |
-| macOS | `initial_packages_mac.sh` | `update_packages_mac.sh` | Homebrew |
-| Vanilla OS 2 | `initial_packages_vanilla.sh` | `update_packages_vanilla.sh` | apt (subsystem `apx`) + podman |
-| RedHat/CentOS/Fedora | `initial_packages_redhat.sh` | `update_packages_redhat.sh` | yum + Docker |
+| Ubuntu / Debian | `packages/ubuntu/install.sh` | `packages/ubuntu/update.sh` | apt + Docker |
+| macOS | `packages/mac/install.sh` | `packages/mac/update.sh` | Homebrew |
+| Vanilla OS 2 | `packages/vanilla/install.sh` | `packages/vanilla/update.sh` | apt (subsystem `apx`) + podman |
+| RedHat/CentOS/Fedora | `packages/redhat/install.sh` | `packages/redhat/update.sh` | yum + Docker |
 
-**`install.sh`** (root repo) — dispatcher dla `curl … \| bash` na maszynie bez
-klonu repo: `ensure_git` → wykrywa kontekst (pobiera `detect.sh` z sieci) →
-rozróżnia host vs subsystem Vanilla → klonuje repo → odpala
-`initial_packages*.sh`. Musi działać w 100% offline pod
-`CONFIG_CONTEXT_FORCE` w testach — dlatego trzyma **celowo zduplikowaną**
-kopię mapowania kontekst→skrypt zamiast fetchować ją z `context_package_suffix`:
-sam fetch `detect.sh` już wymaga sieci, dalszy fetch byłby zbędnym narzutem na
-ścieżce, którą testy celowo omijają.
+**`install.sh`** (root repo) — bootstrap dla `curl … \| bash` na maszynie bez
+klonu repo. Robi tylko: `ensure_git` → klon repo do
+`~/workspace/<projekt>` + symlink `~/.<projekt>` → `initial_packages.sh` z
+klona. Własnej logiki wyboru systemu nie ma — robi to dispatcher z klona,
+więc mapowanie kontekst → skrypt istnieje w jednym miejscu.
 
-**`initial_packages.sh`** / **`update_packages.sh`** (root repo) — te same
-dispatchery, ale dla repo już sklonowanego: sourcują lokalny `detect.sh` (bez
-sieci) i wołają wprost `context_package_suffix()` + `resolve_vanilla_subsystem()`
-— tu duplikacja nie ma sensu, bo lokalne sourcowanie nic nie kosztuje.
+**`initial_packages.sh`** / **`update_packages.sh`** (root repo) —
+dispatchery: sourcują lokalny `detect.sh` (bez sieci) i wołają wprost
+`context_package_suffix()` + `resolve_vanilla_subsystem()`, po czym `exec`
+`packages/<sufiks>/install.sh|update.sh`.
 
-`packages/prepare_workspace.sh` — wspólna funkcja `prepare_workspace()` (klon
-repo do `~/workspace/<projekt>` + symlink `~/.<projekt>`, idempotentna, bez
-`pull`), reużywana przez `install.sh` i wszystkie cztery `initial_packages*.sh`.
+Skrypty `*/install.sh` zawsze lecą z klona repo, więc biblioteki sourcują
+zwykłym `source "$COMMONS_DIR/<plik>.sh"` — bez fallbacku „pobierz z GitHuba”.
+
+`packages/commons/prepare_workspace.sh` — wspólna funkcja `prepare_workspace()`
+(klon repo do `~/workspace/<projekt>` + symlink `~/.<projekt>`, idempotentna,
+bez `pull`), reużywana przez wszystkie cztery `*/install.sh`.
 
 difftastic instaluje się wszędzie przez `cargo install --locked difftastic` —
 bez `--locked` cargo dobiera najnowsze zależności semver, które podbijają
 wymóg `rustc` ponad to, co daje `asdf`.
+
+### Naprawy systemowe (`fixes.d`, #144)
+
+Naprawy stanu apt/dpkg są ujednolicane w rejestrze `packages/commons/fixes.d/`
+(1 fix = 1 plik) z runnerem `run_fixes` — każdy fix w osobnym procesie, stany
+`ok/na/detected/fixed/failed/skipped/unknown`, tryb `--check` bez roota i sieci
+(pod monitoring z crona). Szczegóły: [[Pkg-Fixes-Runner]]. Zmigrowany jest na
+razie fix `dkms` ([[Pkg-Dkms-Fix]]); pozostałe (gpg, sysusers,
+`cleanup_stale_sources`) w kolejnych krokach.
 
 ## Testowanie
 

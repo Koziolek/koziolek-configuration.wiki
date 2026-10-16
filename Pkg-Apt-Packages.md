@@ -1,14 +1,15 @@
-# `packages/apt_packages.sh`
+# `packages/commons/apt_packages.sh`
 
 Wspólna lista pakietów apt — sourcowana (nie wykonywana) przez
-[[Pkg-Initial-Ubuntu]], [[Pkg-Update-Ubuntu]] i [[Pkg-Initial-Vanilla]]
+[[Pkg-Initial-Ubuntu]], [[Pkg-Update-Ubuntu]], [[Pkg-Initial-Vanilla]] i
+[[Pkg-Update-Vanilla]]
 (kontener Vanilla OS jest debianowy, patrz [[Pkg-Initial-Vanilla]]).
 Same deklaracje tablic bash, żadnej logiki.
 
 Celowo **bez** `curl`/`wget` — to minimalny bootstrap, instalowany osobno
 w każdym skrypcie wołającym (tablica `minimal_tools` zdefiniowana tam, nie
-tutaj) **przed** czymkolwiek innym, bo bez `curl` skrypt nie mógłby nawet
-pobrać reszty zasobów przy uruchomieniu przez `curl | bash`.
+tutaj) **przed** czymkolwiek innym — kolejne kroki (SDKMAN, asdf, `gh`)
+pobierają zasoby przez `curl`.
 
 ## Tablice
 

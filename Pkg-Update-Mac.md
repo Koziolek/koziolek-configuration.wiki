@@ -1,4 +1,4 @@
-# `packages/update_packages_mac.sh`
+# `packages/mac/update.sh`
 
 Raport stanu + aktualizacja dla macOS — ta sama dwufazowa struktura co
 [[Pkg-Update-Ubuntu]] (`check_*` → raport, potem `update_*`), ale przez
@@ -7,7 +7,7 @@ Homebrew.
 ```bash
 check_brew_packages / check_gh / check_docker / check_asdf / check_difft / check_sdkman
 refresh_brew_state          # brew update, jednorazowo przed fazą aktualizacji
-update_brew_packages / update_gh / update_docker / update_asdf / update_difft / update_sdkman / update_claude
+update_brew_packages / update_gh / update_docker / update_asdf / update_difft / update_sdkman / update_claude / update_calibre
 ```
 
 Różnice względem [[Pkg-Update-Ubuntu]]: brak `check_kubectl`/
@@ -19,7 +19,7 @@ jednorazowy krok przed właściwymi `update_*`.
 ## Claude Code
 
 `update_claude` (na końcu, po SDKMAN): `claude update`. Brak `claude` →
-tylko ostrzeżenie (instalacja należy do `initial_packages_*.sh`), błąd
+tylko ostrzeżenie (instalacja należy do `*/install.sh`), błąd
 aktualizacji → ostrzeżenie, nie przerywa skryptu.
 
 ## Zobacz też

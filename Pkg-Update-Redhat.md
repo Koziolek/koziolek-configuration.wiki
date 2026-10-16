@@ -1,10 +1,11 @@
-# `packages/update_packages_redhat.sh`
+# `packages/redhat/update.sh`
 
 Raport stanu + aktualizacja dla rodziny RedHat — mirror
 [[Pkg-Update-Ubuntu]] (`yum` zamiast `apt`), z tą samą dwufazową strukturą
 `check_*`/`update_*` (`check_yum_packages`, `check_gh`, `check_docker`,
 `check_kubectl`, `check_asdf`, `check_difft`, `check_sdkman` → odpowiednie
-`update_*`, na końcu dodatkowo `update_claude` — bez kroku `check_*`).
+`update_*`, na końcu dodatkowo `update_claude`, `update_calibre`, `update_git_bug` —
+bez kroku `check_*`).
 
 **Sekcja "Klucze GPG" pominięta** (brak odpowiednika
 `refresh_apt_gpg_keys`/[[Pkg-Gpg-Fix]]) — model podpisywania pakietów
@@ -15,7 +16,7 @@ nie przeoczenie.
 ## Claude Code
 
 `update_claude` (na końcu, po SDKMAN): `claude update`. Brak `claude` →
-tylko ostrzeżenie (instalacja należy do `initial_packages_*.sh`), błąd
+tylko ostrzeżenie (instalacja należy do `*/install.sh`), błąd
 aktualizacji → ostrzeżenie, nie przerywa skryptu.
 
 ## Zobacz też

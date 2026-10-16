@@ -8,7 +8,7 @@ Konwersja i skalowanie obrazów prosto z powłoki.
 
 Konwertuje **wszystkie** pliki `*.heic` w bieżącym katalogu do PNG
 (`heif-convert`, wymaga `libheif-examples`/`libheif` — patrz
-`packages/apt_packages.sh`/`packages/brew_packages.sh`). Brak plików
+`packages/commons/apt_packages.sh`/`packages/mac/brew_packages.sh`). Brak plików
 `.heic` → komunikat i `return 0` (nie błąd — pusty katalog to poprawny
 stan, nie problem).
 

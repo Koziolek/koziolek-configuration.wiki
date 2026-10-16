@@ -1,8 +1,8 @@
-# `packages/verify_and_run_script.sh`
+# `packages/commons/verify_and_run_script.sh`
 
 Jedna funkcja: `verify_and_run_script` — pobiera zdalny skrypt instalacyjny
 i próbuje zweryfikować go sumą kontrolną **przed** uruchomieniem. Wspólna
-dla [[Pkg-Initial-Ubuntu]]/[[Pkg-Initial-Mac]]/[[Pkg-Initial-Vanilla]] —
+dla [[Pkg-Initial-Ubuntu]]/[[Pkg-Initial-Mac]]/[[Pkg-Initial-Vanilla]]/[[Pkg-Initial-Redhat]] —
 konsument w [[Pkg-Initial-Mac]]: instalator Homebrew; w pozostałych dwóch:
 instalator SDKMAN.
 

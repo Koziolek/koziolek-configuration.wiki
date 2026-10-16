@@ -11,10 +11,10 @@ opisane przy okazji stron ich funkcji (sekcja "Testy" na każdej stronie
 ```bash
 ./test/run.sh               # unit + integration (Docker na Linux, --native na macOS)
 ./test/run.sh --native      # bezpośrednio na hoście, bez Dockera
-./test/run.sh --e2e         # + initial_packages_ubuntu.sh w Ubuntu 24.04 (wolne)
+./test/run.sh --e2e         # + ubuntu/install.sh w Ubuntu 24.04 (wolne)
 ./test/run.sh --e2e-local   # e2e z lokalnym projektem podpiętym jako volume
-./test/run.sh --e2e-redhat  # + initial_packages_redhat.sh w rockylinux:9 (wolne)
-./test/run.sh --e2e-vanilla # + initial_packages_vanilla.sh w debian:sid (wolne)
+./test/run.sh --e2e-redhat  # + redhat/install.sh w rockylinux:9 (wolne)
+./test/run.sh --e2e-vanilla # + vanilla/install.sh w debian:sid (wolne)
 ./test/run.sh --e2e-certs   # + prawdziwy JDK+openssl (TLS/cacerts, wolne)
 ./test/run.sh --all         # wszystko powyżej naraz
 ./test/run.sh --filter <wzorzec>  # tylko pliki pasujące do wzorca (unit/integration)
@@ -56,7 +56,8 @@ własny w każdym skrypcie `test/e2e/*.sh`, gdy uruchamiany samodzielnie.
   aliasy git, itd.), ten sam podział `linux/`/`darwin/`.
 - `test/integration/certs/` — `test_sdkman_jdk_certs.sh`, uruchamiany
   przez `--e2e-certs` w dedykowanym obrazie z prawdziwym JDK.
-- `test/e2e/` — orkiestracja Dockera dla `initial_packages_*.sh`
+- `test/e2e/` — orkiestracja Dockera dla `packages/*/install.sh` (pliki testów
+  zachowały nazwy `test_initial_packages_*.sh`)
   (buduje obraz z **lokalnym** skryptem, `COPY` nie `curl` z GitHuba —
   testuje bieżące, niezacommitowane zmiany), analizuje log wyjściowy
   zamiast `shunit2`.

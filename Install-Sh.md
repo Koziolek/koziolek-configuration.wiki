@@ -6,42 +6,43 @@ Jednoplikowy bootstrap — punkt wejścia dla **świeżej maszyny bez klonu**:
 curl -fsSL https://raw.githubusercontent.com/Koziolek/koziolek-configuration/master/install.sh | bash
 ```
 
-## Co robi (7 kroków, ponumerowane w kodzie)
+## Co robi (i nic więcej)
 
 1. `ensure_git` — instaluje `git`, jeśli brak (macOS: podpowiada `xcode-select
    --install` i przerywa — Command Line Tools trzeba zainstalować ręcznie
    przed ponowieniem).
-2. `detect_ctx` — pobiera `bash/contexts/detect.sh` z GitHuba (albo, w
-   testach, `$CONFIG_CONTEXT_FORCE` bez sieci) i woła `detect_context`.
-3. `resolve_vanilla` — rozróżnia immutable **host** Vanilla OS od
-   subsystemu `apx` (patrz [[Pkg-Initial-Vanilla]]). Kod `2` = host →
-   przerwij z instrukcją `vso shell`.
-4. `select_script` — mapuje kontekst na `initial_packages_<system>.sh`.
-5. Klon repo — sourcuje `packages/prepare_workspace.sh`
-   ([[Pkg-Prepare-Workspace]]) z GitHuba, woła `prepare_workspace`.
-6. Uruchamia lokalny (już sklonowany) `packages/initial_packages_<system>.sh`.
-7. Komunikat końcowy.
+2. `clone_repo` — klonuje repo do `~/workspace/koziolek-configuration` i
+   podpina symlink `~/.koziolek-configuration` (idempotentnie, bez `pull` —
+   istniejący klon zostaje nietknięty).
+3. `bash ~/.koziolek-configuration/initial_packages.sh` — dalej działa
+   dispatcher z klona ([[Initial-Packages-Sh]]).
 
-## Musi działać w 100% offline pod testami
+Niczego poza `git clone` nie pobiera z sieci i **nie ma własnej logiki wyboru
+systemu**: wykrycie kontekstu, rozróżnienie host/subsystem Vanilli i
+mapowanie na `packages/<system>/install.sh` robi dispatcher z klona
+(`context_package_suffix` / `resolve_vanilla_subsystem`, patrz [[Konteksty]]).
+Jedno miejsce, bez zduplikowanych kopii — wcześniejsza wersja trzymała kopię
+mapowania w `install.sh`, żeby działać offline przed klonem.
 
-Leci przez potok (`curl | bash`) — **nie może** zależeć od
-`${BASH_SOURCE[0]}` jako ścieżki do pliku (nie istnieje w tym trybie).
-`resolve_vanilla`/`select_script` to **celowo zduplikowane** kopie
-`resolve_vanilla_subsystem`/`context_package_suffix` z
-`bash/contexts/detect.sh` (patrz [[Konteksty]]) — nie fetchowane
-stamtąd, bo `detect_ctx()` z `$CONFIG_CONTEXT_FORCE` ustawionym (testy)
-musi działać **bez żadnego zapytania sieciowego**, a dalszy fetch samej
-logiki mapowania byłby na tej ścieżce zbędnym narzutem.
+Leci przez potok (`curl | bash`), więc nie zależy od `${BASH_SOURCE[0]}`
+jako ścieżki do pliku.
 
-Zmienne: `KOZIOLEK_REF` (gałąź źródłowa, domyślnie `master`),
-`INSTALL_DISPATCH_DRY_RUN` (wypisz wybrany skrypt i wyjdź — testy),
-`CONTAINERENV_FILE`/`HOST_OS_RELEASE_FILE` (pośrednictwo ścieżek plików
-dla testów, zamiast prawdziwych `/run/.containerenv`/`/run/host/etc/os-release`).
+## Zmienne
+
+- `KOZIOLEK_REF` — gałąź/tag do sklonowania (`git clone --branch`); dotyczy
+  tylko świeżego klona.
+- `PROJECT_CLONE_URL` — adres klona (domyślnie HTTPS GitHub); testy
+  podstawiają lokalne repo.
+
+## Testy
+
+`test/unit/test_install_dispatch.sh` — offline: lokalne repo w `mktemp`,
+podmieniony `HOME`. Pilnuje też, że `install.sh` nie zawiera
+`raw.githubusercontent`, `curl -`, `wget` ani `detect_context` poza
+komentarzami.
 
 ## Zobacz też
 
-- [[Initial-Packages-Sh]] — ten sam dispatch, ale dla repo już sklonowanego
-  (bez sieci, bez duplikacji logiki).
-- [[Pkg-Prepare-Workspace]] — klon repo (krok 5).
-- [[Konteksty]] — `resolve_vanilla_subsystem`/`context_package_suffix`,
-  źródło prawdy dla zduplikowanej tu logiki.
+- [[Initial-Packages-Sh]] — dispatcher, który `install.sh` uruchamia po klonie.
+- [[Pkg-Prepare-Workspace]] — klon repo dla `packages/*/install.sh` (tu klon jest inline).
+- [[Konteksty]] — `resolve_vanilla_subsystem`/`context_package_suffix`.

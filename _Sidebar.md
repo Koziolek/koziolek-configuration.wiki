@@ -51,7 +51,6 @@
     - [[Git-Hook-No-Dev-Commit]]
     - [[Git-Hook-Add-Branch-To-Commit-Msg]]
   - [[Git-Config-Template]]
-  - [[Git-Migrate-Gitconfig]]
 - **tmux/**
   - [[Tmux-Main]]
   - [[Tmux-Session-Init]]
@@ -64,6 +63,9 @@
   - [[Pkg-Link-Claude-Skills]]
   - [[Pkg-Verify-And-Run-Script]]
   - [[Pkg-Gpg-Fix]]
+  - [[Pkg-Fixes-Runner]]
+  - [[Pkg-Dkms-Fix]]
+  - [[Pkg-Git-Bug]]
   - [[Pkg-Initial-Ubuntu]]
   - [[Pkg-Initial-Mac]]
   - [[Pkg-Initial-Redhat]]

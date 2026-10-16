@@ -1,10 +1,11 @@
-# `packages/gpg_fix.sh`
+# `packages/commons/gpg_fix.sh`
 
 Jedna funkcja: `refresh_apt_gpg_keys` — wersja **nieinteraktywna** tej
 samej naprawy kluczy GPG apt, którą dla powłoki (interaktywnej, z
 `are_you_sure`/`log_*`) robi [[Fd-096-Apt-Trust]]. Wspólna dla
 [[Pkg-Update-Ubuntu]] i [[Pkg-Update-Vanilla]] (kontener Vanilla jest
-debianowy).
+debianowy). Docelowo przechodzi do rejestru napraw ([[Pkg-Fixes-Runner]],
+krok 5 z #144); na razie wołana wprost.
 
 Ten plik **loguje i importuje bez pytania** — kontekst bootstrapu
 pakietów jest jednorazowy, nieinteraktywny skrypt uruchamiany raz podczas

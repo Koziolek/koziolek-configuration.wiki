@@ -52,8 +52,7 @@ Pisze do **pliku tymczasowego** (`mktemp`) i dopiero `mv` na docelowy
 `u2f_keys` — błąd `pamu2fcfg` (timeout, zły PIN, odłączony klucz) w
 trakcie zapisu **nie kasuje** już zarejestrowanych kluczy. Ten sam wzorzec
 "zapisz do tmp, potem atomowy `mv`" pojawia się też w
-`add-branch-to-commit-msg.sh` ([[Git-Hook-Add-Branch-To-Commit-Msg]]) i
-`migrate_gitconfig.sh` ([[Git-Migrate-Gitconfig]]).
+`add-branch-to-commit-msg.sh` ([[Git-Hook-Add-Branch-To-Commit-Msg]]).
 
 Ścieżka `~/.config/Yubico/u2f_keys` jest zaszyta w `pam_u2f` — nie zależy
 od marki klucza.

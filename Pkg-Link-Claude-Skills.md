@@ -1,8 +1,8 @@
-# `packages/link_claude_skills.sh`
+# `packages/commons/link_claude_skills.sh`
 
 Wspólna, sourcowana funkcja `link_claude_skills` — linkuje skille Claude Code
 z prywatnego repo `klaudyna` do `~/.claude/skills`, dzięki czemu skille są
-współdzielone między maszynami. Wołana w czterech `initial_packages_*.sh`
+współdzielone między maszynami. Wołana w czterech `packages/*/install.sh`
 zaraz po `install_claude` (patrz [[Pkg-Initial-Ubuntu]]).
 
 ```bash
@@ -25,11 +25,10 @@ Każdy katalog `<klaudyna>/skills/<nazwa>/` staje się symlinkiem
   ostrzeżeniem.
 - Zmienne: `KLAUDYNA_DIR`, `KLAUDYNA_URL`, `CLAUDE_SKILLS_DIR`.
 
-## Lokalnie-albo-z-GitHuba
+## Sourcowanie
 
-Ten sam wzorzec co `prepare_workspace` ([[Pkg-Prepare-Workspace]]): plik
-sourcowany z `$SCRIPT_DIR`, a gdy skrypt idzie przez `curl … | bash` —
-pobierany z `raw.githubusercontent.com`.
+Instalatory lecą zawsze z klona repo, więc plik jest sourcowany zwykłym
+`source "$COMMONS_DIR/link_claude_skills.sh"` — bez fallbacku „pobierz z GitHuba”.
 
 ## Testy
 
