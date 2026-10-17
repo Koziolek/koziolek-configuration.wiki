@@ -229,11 +229,12 @@ jest gotowa, zamiast wpisywać cały opis w jednej linii terminala.
 Osobny katalog na system w `packages/` — `ubuntu/`, `vanilla/`, `redhat/`,
 `mac/`, każdy z `install.sh` i `update.sh` — plus `packages/commons/` na rzeczy
 współdzielone. Zasada: plik używany przez jeden system leży w jego katalogu
-(`redhat/yum_packages.sh`, `mac/brew_packages.sh`, `vanilla/sysusers_fix.sh`),
+(`redhat/yum_packages.sh`, `mac/brew_packages.sh`, `vanilla/fixes.d/`),
 używany przez więcej niż jeden — w `commons/` (`apt_packages.sh`,
 `prepare_workspace.sh`, `verify_and_run_script.sh`, `link_claude_skills.sh`,
-`git_bug.sh`, fixy). Fix dotyczący jednego systemu idzie do katalogu tego
-systemu, współdzielony do `commons/`.
+`git_bug.sh`, `fixes_runner.sh`, `fixes_apply.sh`, `fixes.d/`). Fix dotyczący
+jednego systemu idzie do `packages/<system>/fixes.d/`, współdzielony do
+`commons/fixes.d/`.
 
 | System | Instalacja | Aktualizacja | Menedżer |
 |---|---|---|---|
@@ -266,12 +267,19 @@ wymóg `rustc` ponad to, co daje `asdf`.
 
 ### Naprawy systemowe (`fixes.d`, #144)
 
-Naprawy stanu apt/dpkg są ujednolicane w rejestrze `packages/commons/fixes.d/`
-(1 fix = 1 plik) z runnerem `run_fixes` — każdy fix w osobnym procesie, stany
-`ok/na/detected/fixed/failed/skipped/unknown`, tryb `--check` bez roota i sieci
-(pod monitoring z crona). Szczegóły: [[Pkg-Fixes-Runner]]. Zmigrowany jest na
-razie fix `dkms` ([[Pkg-Dkms-Fix]]); pozostałe (gpg, sysusers,
-`cleanup_stale_sources`) w kolejnych krokach.
+Naprawy stanu apt/dpkg to rejestr `packages/commons/fixes.d/` (1 fix = 1 plik;
+fixy jednego systemu w `packages/<system>/fixes.d/`) z runnerem `run_fixes` —
+każdy fix w osobnym procesie, stany `ok/na/detected/fixed/failed/skipped/unknown`,
+tryb `--check` bez roota i sieci. Szczegóły: [[Pkg-Fixes-Runner]].
+
+- Fixy: `dkms` ([[Pkg-Dkms-Fix]]), `apt-gpg` ([[Pkg-Gpg-Fix]]), `stale-sources`
+  ([[Pkg-Stale-Sources-Fix]], Vanilla, `FIX_RISK=high`), `sysusers`
+  ([[Pkg-Sysusers-Fix]], Vanilla).
+- Skrypty `install.sh`/`update.sh` wołają `apply_fixes <faza>`
+  ([[Pkg-Fixes-Apply]]): kolejność i zakres wynikają z `FIX_PHASE`/`FIX_CONTEXTS`
+  i numeru pliku, zgodę na `high` zbiera jedno miejsce.
+- Cron/monitoring: `fixes_check` ([[Pkg-Fixes-Check]]) — tylko `--check`, kody
+  0/10/11/12; reguł cron repo nie ustawia.
 
 ## Testowanie
 

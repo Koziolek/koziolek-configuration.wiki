@@ -8,7 +8,7 @@ Raport stanu + aktualizacja dla rodziny RedHat — mirror
 bez kroku `check_*`).
 
 **Sekcja "Klucze GPG" pominięta** (brak odpowiednika
-`refresh_apt_gpg_keys`/[[Pkg-Gpg-Fix]]) — model podpisywania pakietów
+fix `apt-gpg`, [[Pkg-Gpg-Fix]]) — model podpisywania pakietów
 `rpm`/`yum` różni się od `apt` na tyle, że ta sama logika naprawy nie ma
 zastosowania; nagłówek pliku wprost to zaznacza jako świadome pominięcie,
 nie przeoczenie.

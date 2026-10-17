@@ -12,7 +12,7 @@ update_brew_packages / update_gh / update_docker / update_asdf / update_difft / 
 
 Różnice względem [[Pkg-Update-Ubuntu]]: brak `check_kubectl`/
 `update_kubectl` (macOS nie ma go w tym repo — patrz [[Pkg-Initial-Mac]]),
-brak sekcji kluczy GPG (`refresh_apt_gpg_keys`/[[Pkg-Gpg-Fix]] dotyczy
+brak sekcji kluczy GPG (fix `apt-gpg`, [[Pkg-Gpg-Fix]], dotyczy
 tylko apt) — zamiast tego `refresh_brew_state` (`brew update`) jako
 jednorazowy krok przed właściwymi `update_*`.
 

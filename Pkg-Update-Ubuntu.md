@@ -23,10 +23,10 @@ zbierany do tablic (`APT_MISSING`, `APT_INSTALLED`, `PACKAGES_UNAVAILABLE`).
 ## Faza 2 — aktualizacja (`update_*`)
 
 ```bash
-refresh_apt_gpg_keys   # z commons/gpg_fix.sh — patrz Pkg-Gpg-Fix
-repair_broken_dkms_packages   # wrapper fixa dkms — patrz Pkg-Dkms-Fix
+fixes_refresh_apt_log   # apt-get update do logu dla fixa apt-gpg — Pkg-Fixes-Apply
+apply_fixes pre-apt     # dkms, apt-gpg — Pkg-Dkms-Fix, Pkg-Gpg-Fix
 update_apt_packages
-repair_broken_dkms_packages   # ponownie, po upgrade
+apply_fixes post-apt    # dkms ponownie, po upgrade
 update_gh
 update_docker
 update_kubectl
@@ -40,11 +40,11 @@ update_git_bug            # Pkg-Git-Bug (instaluje, gdy brak)
 
 Klucze GPG naprawiane **przed** `update_apt_packages` — błędy `NO_PUBKEY`
 zablokowałyby `apt-get upgrade` na tych samych repozytoriach, które
-`refresh_apt_gpg_keys` właśnie naprawia (patrz [[Pkg-Gpg-Fix]]).
+fix `apt-gpg` właśnie naprawia (`apply_fixes pre-apt`, patrz [[Pkg-Gpg-Fix]]).
 
 Na końcu: podsumowanie pakietów niedostępnych w repozytoriach
 (`PACKAGES_UNAVAILABLE`) i martwych repozytoriów (`REPOS_DEAD`,
-wypełniane przez `refresh_apt_gpg_keys`) — obie listy wymagają **ręcznej**
+wypełniane z raportu fixa `apt-gpg` przez `apply_fixes`) — obie listy wymagają **ręcznej**
 interwencji, skrypt ich nie naprawia automatycznie.
 
 ## Claude Code
@@ -55,8 +55,8 @@ aktualizacji → ostrzeżenie, nie przerywa skryptu.
 
 ## Zobacz też
 
-- [[Pkg-Gpg-Fix]] — `refresh_apt_gpg_keys`, wspólna z [[Pkg-Update-Vanilla]].
-- [[Pkg-Dkms-Fix]] — naprawa pakietów `*-dkms`, [[Pkg-Fixes-Runner]] — rejestr napraw.
+- [[Pkg-Gpg-Fix]] — fix `apt-gpg`, wspólny z [[Pkg-Update-Vanilla]].
+- [[Pkg-Fixes-Apply]] — `apply_fixes`, [[Pkg-Fixes-Runner]] — rejestr napraw, [[Pkg-Dkms-Fix]], [[Pkg-Gpg-Fix]] — fixy.
 - [[Pkg-Git-Bug]] — `update_git_bug`.
 - [[Pkg-Apt-Packages]] — lista pakietów.
 - [[Pkg-Initial-Ubuntu]] — instalacja początkowa (ten plik to jej odpowiednik do aktualizacji).

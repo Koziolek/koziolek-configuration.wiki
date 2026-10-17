@@ -78,9 +78,10 @@ hooki, konfiguracje usług. Ładowana z `~/.bashrc` przez `main.sh` tego repo.
 - [[Pkg-Prepare-Workspace]] — klon repo do `~/workspace/<projekt>`.
 - [[Pkg-Link-Claude-Skills]] — podlinkowanie skilli Claude Code z `klaudyna` do `~/.claude/skills`.
 - [[Pkg-Verify-And-Run-Script]] — weryfikacja sumą kontrolną przed uruchomieniem instalatora.
-- [[Pkg-Gpg-Fix]] — nieinteraktywna naprawa kluczy GPG apt.
 - [[Pkg-Fixes-Runner]] — rejestr napraw `fixes.d` + runner `run_fixes` (#144).
-- [[Pkg-Dkms-Fix]] — naprawa pakietów `*-dkms` (pierwszy fix w rejestrze).
+- [[Pkg-Fixes-Apply]] — `apply_fixes <faza>`: wołanie napraw z `install.sh`/`update.sh`.
+- [[Pkg-Fixes-Check]] — `fixes_check`: tylko-do-odczytu wejście dla crona/monitoringu.
+- [[Pkg-Dkms-Fix]] / [[Pkg-Gpg-Fix]] / [[Pkg-Stale-Sources-Fix]] / [[Pkg-Sysusers-Fix]] — fixy w rejestrze.
 - [[Pkg-Git-Bug]] — instalacja/aktualizacja `git-bug` bez sudo.
 - [[Pkg-Initial-Ubuntu]] / [[Pkg-Initial-Mac]] / [[Pkg-Initial-Redhat]] / [[Pkg-Initial-Vanilla]] — instalacja początkowa per system.
 - [[Pkg-Update-Ubuntu]] / [[Pkg-Update-Mac]] / [[Pkg-Update-Redhat]] / [[Pkg-Update-Vanilla]] — aktualizacja per system.

@@ -1,4 +1,4 @@
-# `packages/commons/dkms_fix.sh` + `fixes.d/010_dkms.sh`
+# `packages/commons/fixes.d/010_dkms.sh`
 
 Naprawa pakietów `*-dkms` w stanie half-configured (np. `v4l2loopback-dkms`):
 
@@ -28,23 +28,25 @@ vanilla, wsl), `FIX_NEEDS_ROOT=1`, `FIX_RISK=low`.
   `failed` z poleceniem do ręcznego uruchomienia.
 - **`fix_verify`** — nic nie zostało w stanie `iF`.
 
-## Wrapper `repair_broken_dkms_packages`
+## Wołanie
 
-`dkms_fix.sh` (sourcowany w `ubuntu/update.sh` i `vanilla/update.sh`) to cienki
-wrapper: `run_fixes all --only dkms`. Prefiks roota bierze z `$SUDO` skryptu
-wołającego (`FIXES_SUDO`), więc `update_*` może zapytać o hasło, zamiast
-dostać domyślne `sudo -n` runnera. Zawsze `return 0`; wynik jest w raporcie
-(`[fixed] dkms`, `[failed] dkms`). Wołany przed i po `update_apt_packages`;
-podwójne wywołanie zniknie w kroku 6 (`run_fixes <faza>`).
+Wrapper `repair_broken_dkms_packages` (`dkms_fix.sh`) został usunięty (#144,
+krok 6). `ubuntu/update.sh` i `vanilla/update.sh` wołają
+`apply_fixes pre-apt` i `apply_fixes post-apt` ([[Pkg-Fixes-Apply]]) —
+dwukrotne wywołanie wynika z `FIX_PHASE="pre-apt post-apt"` fixa, nie z
+ręcznego duplikatu w skrypcie. Prefiks roota bierze z `$SUDO` skryptu
+(`FIXES_SUDO`), więc `update_*` może zapytać o hasło zamiast `sudo -n`.
+Do monitoringu: `--check` bez roota ([[Pkg-Fixes-Check]]).
 
 ## Testy
 
 `test/unit/test_dkms_fix.sh` — mocki `dpkg-query`/`dpkg`/`dkms` w
 ograniczonym `PATH` (fix leci w osobnym procesie): zdrowy system, brak
 `dkms`, `rc`/`un`, `--check` niczego nie dotyka, kolejność remove → configure,
-nieudany configure, idempotencja, wrapper (kod 0, prefiks `$SUDO`).
+nieudany configure, idempotencja, obie fazy przez `apply_fixes` (kod 0, prefiks `$SUDO`).
 
 ## Zobacz też
 
 - [[Pkg-Fixes-Runner]] — kontrakt rejestru i runner.
-- [[Pkg-Update-Ubuntu]] / [[Pkg-Update-Vanilla]] — konsumenci wrappera.
+- [[Pkg-Fixes-Apply]] — wołanie ze skryptów.
+- [[Pkg-Update-Ubuntu]] / [[Pkg-Update-Vanilla]] — konsumenci.

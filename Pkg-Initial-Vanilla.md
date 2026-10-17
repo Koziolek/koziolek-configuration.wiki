@@ -37,10 +37,11 @@ fi
 - **Brak** `systemctl start/enable`, `usermod -aG docker`, `reboot`.
 - **`full-upgrade`** zamiast listy pakietów: sid jest rolling, a częściowy
   upgrade zostawiał stare biblioteki przy nowych binarkach (htop vs
-  `libunwind8`). Poprzedza go `fix_sysusers_version_skew` z
-  `packages/vanilla/sysusers_fix.sh` (nowszy `systemd-sysusers` przez
-  `dpkg -i`, zanim postinst `pcscd` padnie na `u!`) — plik jest tylko
-  Vanilli, więc leży w jej katalogu.
+  `libunwind8`). Poprzedza go `apply_fixes post-update` ([[Pkg-Fixes-Apply]]) —
+  fix `sysusers` z `packages/vanilla/fixes.d/010_sysusers.sh` (nowszy
+  `systemd-sysusers` przez `dpkg -i`, zanim postinst `pcscd` padnie na `u!`;
+  [[Pkg-Sysusers-Fix]]). Fix jest tylko Vanilli, więc leży w jej katalogu;
+  `install.sh` ustawia `FIXES_DIRS` i ma własne helpery `ok`/`warn`/`info`.
 - **Steam pominięty** — rootless kontener bez przekazania GPU/i386 nie ma
   sensu; na Vanilli to zadanie dla flatpaka na **hoście**
   (`com.valvesoftware.Steam`), nie tego skryptu.

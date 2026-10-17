@@ -6,9 +6,23 @@ klucze GPG) jednym kontraktem: **wykryj osobno, napraw osobno, zraportuj
 jednolicie** — tak, żeby ten sam kod mógł zasilać monitoring bez
 false-positive.
 
-Stan: szkielet i fix `dkms` (kroki 1–2 z 7). Pozostałe naprawy
-(`gpg_fix`, `sysusers_fix`, `cleanup_stale_sources`) przechodzą na rejestr w
-kolejnych krokach; do tego czasu `update_*` wołają je jak dotąd.
+Stan: gotowe (kroki 1–7 z 7, issue zamknięte). Wszystkie dawne naprawy są
+fixami w rejestrze, a skrypty `install.sh`/`update.sh` wołają je jednym
+`apply_fixes <faza>` ([[Pkg-Fixes-Apply]]); wejście dla crona to
+`fixes_check` ([[Pkg-Fixes-Check]]).
+
+## Fixy w rejestrze
+
+| Plik | `FIX_ID` | Fazy | Konteksty | Ryzyko | Opis |
+|---|---|---|---|---|---|
+| `commons/fixes.d/010_dkms.sh` | `dkms` | `pre-apt post-apt` | `debian` | low | [[Pkg-Dkms-Fix]] |
+| `commons/fixes.d/020_apt_gpg.sh` | `apt-gpg` | `pre-apt` | `debian` | low | [[Pkg-Gpg-Fix]] |
+| `vanilla/fixes.d/005_stale_sources.sh` | `stale-sources` | `pre-apt` | `vanilla` | **high** | [[Pkg-Stale-Sources-Fix]] |
+| `vanilla/fixes.d/010_sysusers.sh` | `sysusers` | `post-update` | `vanilla` | low | [[Pkg-Sysusers-Fix]] |
+
+Kolejność w obrębie fazy wynika z numeru pliku (`NNN`) — np. w `pre-apt`:
+`stale-sources` (005) → `dkms` (010) → `apt-gpg` (020), więc martwe
+`docker.list` znika, zanim `apt-gpg` zrobi swój przebieg.
 
 ## Rejestr
 
@@ -58,12 +72,15 @@ run_fixes <faza|all> [--check] [--only id,…] [--format text|tsv|json] [--allow
 `fixes_lint [katalog…]` waliduje rejestr: komplet metadanych, unikalne
 `FIX_ID`, heurystyka „`fix_detect` nie woła `sudo`/`curl`/`apt-get`/`rm`”.
 
-## Cron
+## Wołanie ze skryptów i z crona
 
-Z crona wyłącznie `--check` (bez roota i sieci, stały kod wyjścia 0/10/11/12,
-tani no-op przy zdrowym stanie); `apply` zostaje w `update_*` pod okiem
-człowieka. Cienki `packages/fixes_check.sh` dla `cron_add` ([[Fd-160-Cron]])
-to krok 7 planu.
+- `install.sh`/`update.sh`: `apply_fixes <faza>` — [[Pkg-Fixes-Apply]]
+  (check → zgoda `[y/N]` dla `high` → naprawa → raport `ok`/`warn`).
+- Cron/monitoring: `fixes_check` — [[Pkg-Fixes-Check]]. Z crona wyłącznie
+  `--check` (bez roota i sieci, stały kod wyjścia 0/10/11/12, tani no-op przy
+  zdrowym stanie); `apply` zostaje w `update_*` pod okiem człowieka, a
+  `FIX_RISK=high` nigdy z crona. Reguł cron repo nie ustawia — harmonogram
+  wybiera użytkownik ([[Fd-160-Cron]]).
 
 ## Testy
 
@@ -71,11 +88,16 @@ to krok 7 planu.
   `exit 1`/`false`/`kill` pod `set -Eeuo pipefail`, timeout, kody wyjścia,
   formaty raportu.
 - `test/unit/test_fixes_registry.sh` — lint rejestrów repo i syntetycznych.
+- `test/unit/test_fixes_apply.sh`, `test/unit/test_fixes_check.sh` — wejścia
+  opisane w [[Pkg-Fixes-Apply]] i [[Pkg-Fixes-Check]]; testy poszczególnych
+  fixów na stronach fixów.
 
 ## Zobacz też
 
-- [[Pkg-Dkms-Fix]] — pierwszy fix w rejestrze.
-- [[Pkg-Gpg-Fix]] — naprawa kluczy apt, do przeniesienia (krok 5).
-- [[Pkg-Update-Ubuntu]] / [[Pkg-Update-Vanilla]] — konsumenci (docelowo
-  `run_fixes <faza>`).
+- [[Pkg-Fixes-Apply]] — wołanie ze skryptów instalacyjnych i aktualizacyjnych.
+- [[Pkg-Fixes-Check]] — wejście dla crona/monitoringu.
+- [[Pkg-Dkms-Fix]], [[Pkg-Gpg-Fix]], [[Pkg-Stale-Sources-Fix]],
+  [[Pkg-Sysusers-Fix]] — poszczególne fixy.
+- [[Pkg-Update-Ubuntu]] / [[Pkg-Update-Vanilla]] / [[Pkg-Initial-Vanilla]] —
+  konsumenci (`apply_fixes <faza>`).
 - [[Architektura]] — sekcja „Bootstrap pakietów”.
