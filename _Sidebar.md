@@ -70,6 +70,7 @@
   - [[Pkg-Stale-Sources-Fix]]
   - [[Pkg-Sysusers-Fix]]
   - [[Pkg-Git-Bug]]
+  - [[Pkg-Calibre-Deps]]
   - [[Pkg-Initial-Ubuntu]]
   - [[Pkg-Initial-Mac]]
   - [[Pkg-Initial-Redhat]]

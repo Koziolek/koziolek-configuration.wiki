@@ -78,7 +78,8 @@ prywatnego repo to ostrzeżenie i pominięcie, nie błąd.
 ## calibre i git-bug
 
 `install_calibre` (oficjalny instalator binarny, jak w [[Pkg-Initial-Ubuntu]])
-i `install_git_bug` ([[Pkg-Git-Bug]]) — po `install_claude`.
+i `install_git_bug` ([[Pkg-Git-Bug]]) — po `install_claude`. Przed instalatorem calibre
+`calibre_install_deps` ([[Pkg-Calibre-Deps]]): `libxcb-cursor0` — na Vanilli nie ma go w standardzie.
 
 ## Zobacz też
 

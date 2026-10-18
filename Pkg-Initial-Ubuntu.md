@@ -58,6 +58,7 @@ prywatnego repo to ostrzeżenie i pominięcie, nie błąd.
 `install_calibre`: oficjalny instalator binarny
 (`wget -nv -O- https://download.calibre-ebook.com/linux-installer.sh | $SUDO sh /dev/stdin`);
 idempotentny (`command -v calibre`), błąd = ostrzeżenie, `return 0`.
+Przed instalatorem `calibre_install_deps` (`libxcb-cursor0`, [[Pkg-Calibre-Deps]]).
 `install_git_bug`: patrz [[Pkg-Git-Bug]].
 
 ## Zobacz też

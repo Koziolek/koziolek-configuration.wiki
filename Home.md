@@ -83,6 +83,7 @@ hooki, konfiguracje usług. Ładowana z `~/.bashrc` przez `main.sh` tego repo.
 - [[Pkg-Fixes-Check]] — `fixes_check`: tylko-do-odczytu wejście dla crona/monitoringu.
 - [[Pkg-Dkms-Fix]] / [[Pkg-Gpg-Fix]] / [[Pkg-Stale-Sources-Fix]] / [[Pkg-Sysusers-Fix]] — fixy w rejestrze.
 - [[Pkg-Git-Bug]] — instalacja/aktualizacja `git-bug` bez sudo.
+- [[Pkg-Calibre-Deps]] — zależności calibre (`libxcb-cursor`) przed instalatorem.
 - [[Pkg-Initial-Ubuntu]] / [[Pkg-Initial-Mac]] / [[Pkg-Initial-Redhat]] / [[Pkg-Initial-Vanilla]] — instalacja początkowa per system.
 - [[Pkg-Update-Ubuntu]] / [[Pkg-Update-Mac]] / [[Pkg-Update-Redhat]] / [[Pkg-Update-Vanilla]] — aktualizacja per system.
 - [[Install-Sh]] — bootstrap dla świeżej maszyny (`curl | bash`).

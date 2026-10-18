@@ -5,7 +5,7 @@ Raport stanu + aktualizacja dla rodziny RedHat — mirror
 `check_*`/`update_*` (`check_yum_packages`, `check_gh`, `check_docker`,
 `check_kubectl`, `check_asdf`, `check_difft`, `check_sdkman` → odpowiednie
 `update_*`, na końcu dodatkowo `update_claude`, `update_calibre`, `update_git_bug` —
-bez kroku `check_*`).
+bez kroku `check_*`). `update_calibre` woła najpierw `calibre_install_deps` ([[Pkg-Calibre-Deps]]).
 
 **Sekcja "Klucze GPG" pominięta** (brak odpowiednika
 fix `apt-gpg`, [[Pkg-Gpg-Fix]]) — model podpisywania pakietów

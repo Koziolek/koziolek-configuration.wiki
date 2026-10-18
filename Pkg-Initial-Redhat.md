@@ -21,7 +21,7 @@ Biblioteki sourcowane z klona jak w [[Pkg-Initial-Ubuntu]]: własny
 `commons/` (`$COMMONS_DIR`).
 
 `install_calibre` i `install_git_bug` ([[Pkg-Git-Bug]]) — po `install_claude`,
-jak na Ubuntu.
+jak na Ubuntu; przed calibre `calibre_install_deps` (`xcb-util-cursor`, [[Pkg-Calibre-Deps]]).
 
 Zweryfikowane e2e na `rockylinux:9` (`test/e2e/test_initial_packages_redhat.sh`,
 patrz [[Test-Guide]]).

@@ -32,7 +32,7 @@ Nagłówek pliku wylicza różnice względem [[Pkg-Update-Ubuntu]]:
 - **`update_claude`** — ostatni krok, po `update_sdkman`: `claude update`, identycznie jak w
   [[Pkg-Update-Ubuntu]] (patrz sekcja „Claude Code” niżej).
 - **`update_calibre`, `update_git_bug`** ([[Pkg-Git-Bug]]) — ostatnie kroki,
-  jak w [[Pkg-Update-Ubuntu]]; fix `dkms` ([[Pkg-Dkms-Fix]]) przed i po
+  jak w [[Pkg-Update-Ubuntu]] (calibre: najpierw `calibre_install_deps`, [[Pkg-Calibre-Deps]]); fix `dkms` ([[Pkg-Dkms-Fix]]) przed i po
   aktualizacji pakietów apt (`apply_fixes pre-apt` / `post-apt`).
 - **`safe_apt_install`** — jak w [[Pkg-Initial-Vanilla]]: pomija pakiety
   bez kandydata instalacji na Debian sid z ostrzeżeniem zamiast przerywać

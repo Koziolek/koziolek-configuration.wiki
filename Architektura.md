@@ -232,7 +232,7 @@ współdzielone. Zasada: plik używany przez jeden system leży w jego katalogu
 (`redhat/yum_packages.sh`, `mac/brew_packages.sh`, `vanilla/fixes.d/`),
 używany przez więcej niż jeden — w `commons/` (`apt_packages.sh`,
 `prepare_workspace.sh`, `verify_and_run_script.sh`, `link_claude_skills.sh`,
-`git_bug.sh`, `fixes_runner.sh`, `fixes_apply.sh`, `fixes.d/`). Fix dotyczący
+`git_bug.sh`, `calibre_deps.sh`, `fixes_runner.sh`, `fixes_apply.sh`, `fixes.d/`). Fix dotyczący
 jednego systemu idzie do `packages/<system>/fixes.d/`, współdzielony do
 `commons/fixes.d/`.
 

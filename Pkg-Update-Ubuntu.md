@@ -34,7 +34,7 @@ update_asdf             # ten sam algorytm co bash/functions.d/030.../update_asd
 update_difft             # reinstall: cargo install --locked difftastic
 update_sdkman             # sdk upgrade java/maven/mvnd
 update_claude             # claude update (brak claude = tylko ostrzeżenie)
-update_calibre            # ponowne uruchomienie instalatora (instaluje, gdy brak)
+update_calibre            # calibre_install_deps (Pkg-Calibre-Deps) + ponowne uruchomienie instalatora (instaluje, gdy brak)
 update_git_bug            # Pkg-Git-Bug (instaluje, gdy brak)
 ```
 
